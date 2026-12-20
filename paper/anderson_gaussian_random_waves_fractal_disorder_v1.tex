@@ -1,0 +1,2364 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,bm,mathrsfs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Gaussian Random Waves and Random-Matrix Energy Levels Survive Fractal Disorder in 3D+ Anderson Models},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\title[Gaussian Random Waves and GOE Levels with Fractal Disorder]{Gaussian Random Waves and Random-Matrix Energy Levels Survive Fractal Disorder in 3D+ Anderson Models}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B44; Secondary 60B20, 81Q10, 47B80}
+\keywords{Anderson model, Gaussian random waves, Wigner--Dyson statistics, Gaussian orthogonal ensemble, fractal disorder, complete delocalization}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25442596}{First version: December 20, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove joint convergence of microscopic eigenvalues and wave functions for the nearest-neighbor Anderson model on periodic cubes in every dimension at least three. The site potentials are independent with a common doubling probability law on a compact uniformly perfect support of positive diameter, which includes singular continuous distributions supported on Cantor sets of arbitrarily small positive dimension while excluding atomic disorder. For every compact interval strictly inside the free band and all sufficiently weak fixed disorder (depending on the dimension, site law, and energy interval), we prove almost sure absolute continuity of the infinite-volume spectrum and complete delocalization in finite volume. At each fixed bulk energy, the unfolded eigenvalues converge to the unit-intensity bulk process of the Gaussian orthogonal ensemble. Jointly with the disorder environment, the rescaled eigenfunction amplitudes on any fixed finite set of sites converge in law to centered Gaussian vectors that are independent across distinct levels given the environment and independent of the limiting levels, with conditional covariance equal to the matrix of local spectral densities divided by the density of states. To handle singular disorder without a density, we construct a deterministic variance-level filtration, prove a weighted determinant elimination bound for products of singular measures, adapt the weak-disorder comparison framework to the matrix-valued local law, control energy-selected eigenfunction marks via an independent coordinate sign symmetry, and transfer the marked spectral measures across small residual potentials.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_anderson-gaussian-random-waves-fractal-disorder/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-20} --- v1 (GitHub, tag \texttt{v1}): Full PDF and \LaTeX{} source posted publicly at \url{https://github.com/david44hello/paper_anderson-gaussian-random-waves-fractal-disorder/tree/v1}
+\item \textbf{2026-12-20, 07:38 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25442596}{doi:10.5281/zenodo.25442596} --- latest version at \href{https://doi.org/10.5281/zenodo.25442595}{doi:10.5281/zenodo.25442595}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+
+\section{Energies and wave functions}
+\begin{itemize}[leftmargin=*]
+\item We allow singular disorder in the weak-disorder delocalization and bulk statistics problem. The coupling is independent of the volume.
+\item We identify the joint law of the microscopic levels, their spatial amplitudes and the local environment. The covariance of the waves retains information about the disorder.
+\end{itemize}
+Let $d\ge3$ and let $\mu$ be a probability law on $\R$ with compact
+support $S$ of positive diameter. Assume that $\mu$ is doubling on $S$
+and $S$ is uniformly perfect. Thus $\mu(B(x,2r))\le C\mu(B(x,r))$
+for $x\in S$ and $r>0$, and for some $\epsilon>0$ the annulus
+$B(x,r)\setminus B(x,\epsilon r)$ meets $S$ whenever
+$x\in S$ and $0<r<\operatorname{diam}S$. We take mean zero and variance one.
+For a general such law subtracting the mean translates energy and
+rescaling the variance changes the coupling. All results apply by
+enlarging the prescribed compact interval slightly inside the band.
+For example the law of $\sum_{k\ge0}r^k\varepsilon_k$ for independent
+fair signs and $0<r<1/2$ satisfies the hypotheses after normalization.
+Its level-$k$ cylinders have diameter comparable to $r^k$, separation
+at least a constant times $r^k$, and mass $2^{-k}$, giving ball masses
+comparable to the radius to power $\log 2/\log(1/r)$ at small scales.
+
+On $\Z^d$ or $\Lambda_L=(\Z/L\Z)^d$ let
+\[
+ (H f)(x)=-\sum_{y\sim x}f(y)+\lambda\omega_x f(x),
+ \qquad \omega_x\ \text{iid with law }\mu,\qquad N=L^d .
+\]
+The sum runs over nearest neighbors. Use $H^\infty$ on the infinite
+lattice. Couple the tori by restriction to centered fundamental cubes.
+Let $E_j,\psi_j$ denote the ordered eigenvalues and real unit
+eigenvectors on the torus, with independent fair choices of signs.
+The law has no atoms, as also follows below. All principal spectra
+are simple almost surely, since a nonzero polynomial vanishes with
+probability zero under a product of atomless laws (induct on the
+number of variables), and the discriminant is nonzero for sufficiently
+separated diagonal entries.
+
+\begin{theorem}\label{thm:main}
+Let $I$ be any compact interval in $(-2d,2d)$. For all sufficiently
+small fixed $\lambda>0$ depending on $d,I,\mu$ the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item Almost surely the spectrum on $I$ is purely absolutely continuous.
+The matrix of spectral measures between site vectors there has continuous
+density
+\[
+ D_{xy}(E)=\pi^{-1}\lim_{\eta\downarrow0}
+   \Im(H^\infty-E-i\eta)^{-1}_{xy}.
+\]
+The density of states $\rho_\lambda(E)=\E D_{00}(E)$ is continuous and
+bounded above and below by positive constants. With overwhelming
+probability $\max_{E_j\in I}\|\psi_j\|_\infty\le N^{-1/2+\epsilon}$
+for every fixed $\epsilon>0$.
+\item Fix $E\in I$ and finitely many distinct sites $F\subset\Z^d$.
+With $\rho=\rho_\lambda(E)$, jointly with $\omega$ in the product
+topology, the process
+\[
+ \sum_j \delta_{(N\rho(E_j-E),\sqrt N\,\psi_j|_F)}
+\]
+converges in law to the unit-intensity GOE bulk process $\mathcal S_1$
+with the following marks. The levels are independent of $\omega$.
+Given $\omega$ and the levels, the marks are independent centered
+real Gaussian vectors with covariance $D_{FF}(E)/\rho$.
+Convergence includes the levels alone and the ordered lists of levels
+and marks on each fixed bounded interval whose endpoints are almost
+surely unoccupied in the limit.
+\end{enumerate}
+\end{theorem}
+
+Here GOE denotes the Gaussian orthogonal ensemble, with off-diagonal
+variance $1/n$ and diagonal variance $2/n$ in size $n$. Our
+$\mathcal S_1$ has the convention of \cite[Theorem 1]{VV} after
+dividing coordinates by $2\pi$. The conditional law in the theorem
+describes a joint weak limit. We do not assert convergence of the
+conditional laws given all the potentials of a finite sample.
+
+\paragraph{Inputs and proof.}
+The uniform-disorder construction of \cite{AC} gives an interval of
+absolutely continuous spectrum. The Gaussian analysis of \cite{YY}
+covers compact intervals of the free band, including the center, and
+gives level statistics and overlap estimates. The uniform-disorder
+comparison of \cite{Goel26} gives the unmarked limit in dimension three
+in the interval of \cite{AC}. We use the proofs of the comparison
+estimates in \cite{Goel26}, with the changes below, including an
+adaptation of its local law and Gaussian sections. In particular,
+the site-density argument there will be replaced by pivoting in a
+linear system. The stopping procedure uses conditional moments of
+the residual potential, even when its conditional laws at different
+sites differ. We recover a matrix of spectral densities before
+passing to microscopic windows. A short independent Gaussian
+perturbation then produces a small deformed GOE block. We use
+second and fourth moments from \cite{MY} and an independent
+coordinate sign symmetry to handle marks selected by the random
+levels. Finally we transfer spectral measures carrying the outer
+products of the marks. This last argument only requires coarse
+spectral mass bounds for the singular law.
+
+\subsection{The comparison laws}\label{sec:laws}
+
+Write $\mu$ for the standardized site law and $S=\supp\mu$.
+The independent coordinates $V_x$ have law $\lambda\omega$ with
+$\omega\sim\mu$.  We first describe the information to reveal at one
+site.  This will let us work with a deterministic sequence of
+variances, even if the support has large gaps and the conditional
+distributions have no common shape.  All constants in this
+construction are allowed to depend on the law.
+
+\begin{lemma}[Variance levels]\label{lem:variancelevels}
+There is an increasing filtration $(\mathcal F_k)_{k\ge0}$, with
+$\mathcal F_0$ trivial, such that for
+$U_k=\E(V\mid\mathcal F_k)$ and $\sigma_k=\lambda^2 4^{-k}$,
+\[
+   \Var(V\mid\mathcal F_k)=\sigma_k,\qquad
+   |V-U_k|\le C\sqrt{\sigma_k}\quad\text{a.s.}
+\]
+One may take the histories at any finite level to have finitely many
+possible values.  In particular the next increment $U_{k+1}-U_k$ has
+conditional mean zero, variance $3\sigma_k/4$ and absolute value
+at most $C\sqrt{\sigma_k}$.  Moreover, for some $0<\alpha_F<1$,
+\[
+    \sup_{a\in\R}\Pr(|V-a|\le u)\le C_\lambda u^{\alpha_F}
+    \qquad (u>0).
+\]
+\end{lemma}
+
+\begin{proof}
+Work first at scale $\lambda=1$.  Uniform perfection gives a constant
+$c>0$ such that for $x\in S$ and $0<r<\operatorname{diam}(S)/2$
+there is a point of $S$ at distance between $cr$ and $r$ from $x$.
+Applying this at $r/2$ and using doubling, there is a ball of radius
+$cr/10$ inside $B(x,r)$ at distance at least $cr/4$ from $x$
+with mass at least a fixed fraction of $\mu(B(x,r))$.
+Consequently the mass of $B(x,cr/4)$ is at most a fixed fraction
+strictly less than one of that of $B(x,r)$.  Iteration gives the
+power bound, decreasing the exponent if necessary.  Balls with
+arbitrary centers are covered by doubling the radius and recentering
+at a support point whenever they meet $S$.
+
+Here are details of a convenient partition.  Set
+$r_j=16^{-j}\operatorname{diam}(S)$ and use finite maximal
+$r_j$-separated nets in $S$ at levels $j\ge1$, with a single root at
+level zero.  Give every center its nearest parent, breaking ties in a
+fixed order.  Associate to a node the limits of all infinite descendant
+rays.  These sets are compact by finite branching and the summability
+of the displacements.  They cover $S$ at each level, by approximating
+a point with deep net points and taking a subsequence of the ancestral
+chains.  Assign each point recursively to the first eligible child.
+This gives nested Borel cells.  A level-$j$ cell of center $x$, $j\ge1$,
+is contained in $B(x,2r_j)$ and contains $S\cap B(x,r_j/4)$. Indeed,
+for any ray limiting to a point in the latter ball its level-$(j+1)$
+center is within $r_j/4+r_j/15<r_j/2$ of $x$, hence has parent $x$.
+By uniform perfection and doubling inside this smaller ball, two
+balls separated by a constant times $r_j$ each have at least a fixed
+fraction of the cell mass.  Using the independent-copy formula for the
+variance, the conditional law on each cell therefore has variance
+between $c_1 r_j^2$ and $C_1 r_j^2$.  The root obeys such bounds as
+well, with constants allowed to depend on $S,\mu$.
+
+To reveal a cell's child, regard its conditional law as a mixture of
+the laws on the children.  At any intermediate step keep the same child
+laws and change only their probability vector.  Suppose the desired
+variance is $v'$ strictly below the present variance.  With two or more
+positive weights, move on the line transferring mass between the
+first two of them, in each direction up to the first hit of variance
+$v'$ or the first weight reaching zero.  These stops exist by
+continuity on the closed line segment.  Reveal one of the two stopped
+vectors with probabilities making their barycenter the current vector.
+This is an exact disintegration, since mixtures are linear in their
+weights.  A step either attains $v'$ or drops one weight with variance
+still larger than $v'$.  A singleton with larger variance is refined
+at its own children.  The procedure is finite at every fixed target
+since the diameter bound goes to zero uniformly.  Every intermediate
+mixture at level $j$ has diameter at most $4r_j$ and variance at least
+$c_1 r_{j+1}^2$ by total variance.  In particular this holds at a hit.
+Continue from the stopped vector to the next target, using targets
+$4^{-k}$ in order.  The successive conditional laws define a joint
+sampling with the original variable by disintegration (equivalently,
+sample the branch at each split given the variable using Bayes'
+rule).  Record the whole branch history, not just the mean.
+The diameter bound proves the assertion after scaling back, and total
+variance gives the increment formula.
+\end{proof}
+
+Use independent copies at the sites. Choose $J$ so that
+\begin{equation}\label{eq:v}
+ v=\sigma_J\in[N^{-.70},4N^{-.70}).
+\end{equation}
+Put $U_x=U_{x,J}$ and use the following potentials:
+\begin{equation}\label{eq:aclaw}
+ U_x+Y_x,\qquad
+ Y_x=V_x-U_x\quad\text{or}\quad Y_x=B_x(v-s),\qquad
+ 0\le s\le N^{-.9}.
+\end{equation}
+Here $B_x$ are independent standard Brownian motions independent of
+the original data.  For $s=0$ the choices can follow any deterministic
+site pattern. For $s>0$ use the Gaussian alternative everywhere.
+Denote the all-Gaussian-suffix Hamiltonian by $H^{[s]}$.
+At $k\le J$ the conditional mean of the potential is $U_{x,k}$ and
+its conditional variance is $\sigma_k-s$ by total variance.
+The two suffix alternatives at $s=0$ agree in their first two
+conditional moments.  The scale $v$ gives $Nv^{3/2}=O(N^{-.05})$
+and the independent common Gaussian shift in the second family has
+standard deviation comparable to $N^{-.85}$.
+
+All site laws in \eqref{eq:aclaw} obey the power bound of
+Lemma~\ref{lem:variancelevels} uniformly in $N$ at fixed $\lambda$.
+In fact the prefix mass of an interval of radius $u$ is at most
+$C_\lambda (u+\sqrt v)^{\alpha_F}$.  For $u\ge\sqrt v$ condition
+on the independent Gaussian.  For $u<\sqrt v$ the smoothed law has
+density at most $C_\lambda v^{(\alpha_F-1)/2}$ by summing over
+prefix distances in multiples of $\sqrt v$, since $v-s\ge v/2$.
+Multiplication by $2u$ gives the claim.  The tails beyond a fixed
+compact set are uniformly Gaussian or smaller.  All principal
+submatrices of the final real Hamiltonian at a fixed deterministic
+energy are invertible almost surely.  Indeed their determinants
+are nonzero polynomials of independent atomless variables, so
+successive conditioning applies. This also works for any finite
+deterministic energy mesh, before selecting the submatrices.
+
+We use overwhelming probability to mean failure probability
+$O_D(N^{-D})$ for every fixed $D>0$. Write $X\prec Y$ for
+nonnegative variables if $X\le N^\epsilon Y$ with overwhelming
+probability for each fixed $\epsilon>0$. In such estimates $N^{o(1)}$
+allows arbitrarily small fixed powers. Matrix norms without subscripts
+are operator norms. All bounds are uniform in each deterministic
+choice of pattern, without a union bound over patterns.
+
+\section{A stopped exploration for the comparison laws}\label{sec:ac}
+
+We use the discrete exploration of \cite[Sections 2--8]{AC} with the
+stopping and continuation of \cite[Propositions 2.1--2.2]{Goel26}.
+Three points require care.  The increments now depend on the site
+history.  Near the band center the complex square kernel need not
+initially contract in norm.  Finally the side $L=N^{1/d}$ must
+accommodate the spatial tests until the exceptional set is frozen.
+We give the changes below, including how we enter the small-norm
+regime before applying the continuation.
+
+For a fixed bulk energy let $M$ be the real Schur complement on the
+active set $A$, eliminating sites with their final potentials already
+installed.  Thus the energy is subtracted before elimination.  At
+height $t$ set
+\[
+ G_0=(M-t\diag r)^{-1},\qquad
+ p=\Im r,\quad q=\Im\diag G_0,\quad
+ F=t|G_0|^{\circ 2},\quad K=t G_0^{\circ 2}.
+\]
+Here the squares are entrywise. Put $D_p=\diag p$,
+$D=\diag(pq)-D_p F D_p$, $X=D^\dagger$, with $\dagger$ the
+Moore--Penrose inverse. A reset has $r=\diag G_0$.
+Write $\mathcal B(t,\delta,\kappa)$ for the bounds
+\begin{align}
+ &|A|\ge N/2,\qquad \|r\|_\infty\le C,\qquad \min_i p_i\ge c>0,
+ \qquad Fp=p,\quad \ker D=\C\one,\quad
+ \max_i\sum_{j\in A} F_{ij}^2\le t^{1+\delta},
+ \label{eq:acbounds}\\
+ &X\asymp I+\lambda^2t\Lambda^\dagger,\qquad
+ X\le (1+t^\kappa)D_p^{-2}+Ct\Lambda^\dagger .
+ \label{eq:acforms}
+\end{align}
+Here $\Lambda$ is the full positive nearest-neighbor Laplacian.
+Form comparisons are on charges of sum zero extended by zero in
+the spatial term. Constants in the comparisons can be enlarged by
+fixed factors, except for the coefficient $1+t^\kappa$.
+
+\begin{proposition}[Stopping before the change of law]\label{prop:acstop}
+Fix $0<\theta<\min(.01,1/(20d))$. Choose $k_*$ so that
+$\sigma_{k_*}\in[N^{-\theta},4N^{-\theta})$, and put
+$s_*=\sigma_{k_*}-s$. For each deterministic energy in $I$, or in
+a fixed slightly larger compact bulk interval, there is a stopped
+history with a history-measurable success event of overwhelming
+probability. On success there is a partition into active and terminal
+sites. Terminal sites have their final values. At active sites only
+the level-$k_*$ histories have been exposed, the real potentials
+are the corresponding conditional means, and the remaining data
+are conditionally independent with their respective conditional
+laws. There is a reset at $s_*$ satisfying
+$\mathcal B(s_*,.01,.005\cdot .01)$ and $\|K\|\le1/3$.
+The distance $d_B$ assigning cost zero to edges incident to a terminal
+site and one to the other edges satisfies
+\[
+  d_B(x,y)\ge\tfrac12\operatorname{dist}(x,y)-s_*^{-1.03}.
+\]
+Each zero-cost component has ordinary diameter at most
+$(\log N)^{C_0}$ for some fixed $C_0$. The original product law
+is preserved as an unconditional marginal.
+\end{proposition}
+
+\begin{proof}
+Put $n_0=\lfloor\log_4(\lambda^{-2})\rfloor$ and $t_n=\sigma_k-s$
+at stage $n=n_0+k$, so $t_n\asymp4^{-n}$ for $k\le k_*$.
+Set $\delta=.01$, $\kappa=.005\delta$ and
+$\nu=10^{-5}\delta/d$ as in \cite[Section 2.4]{AC}.
+The low-frequency coefficient $t_{n_0}t_n$ is comparable to
+$\lambda^2t_n$.  Throughout we take $\lambda$ sufficiently small
+at fixed law, dimension and enlarged energy interval, then $L$
+sufficiently large.
+
+\paragraph{Initialization and the complex kernel.}
+Use \cite[Lemmas 3.4, 3.9 and Theorem 3.10]{YY} with $t=t_{n_0}$.
+Indeed $L\ge t^{-20}$ eventually and the energy stays a fixed distance
+inside the free band. Equations (3.23)--(3.25) there give the scalar
+reset, \eqref{eq:acbounds}--\eqref{eq:acforms} and
+\[
+   \|K\|\le 1,\qquad \Re_\mathrm{H}K:=(K+K^*)/2\le(3/4)I.
+\]
+The norm need not be strictly below one at this point. We check the
+discrete version of the two-stage improvement in
+\cite[Proposition 7.4]{YY}.
+
+Write $\vartheta=t_{n+1}/t_n=1/4+O(N^{-.2})$.
+For each ordinary sweep the port duplication in
+\cite[Lemma 4.1]{AC} sends $K$ to $K_0=QKQ^\top$ with
+$Q=(\sqrt{1-\vartheta}\,I,\sqrt\vartheta\,I)^\top$ in block notation.
+It preserves both margins above.  At a prefix satisfying the signed
+cap, \cite[(40)--(41)]{AC} gives
+\[
+ I-K_\mathrm{cur}=\operatorname{Schur}_{\rm deleted}(I-K_0-J),
+ \qquad \|J\|\le t^{.10\delta}.
+\]
+For a survivor vector $v$, solve the deleted equations with zero
+right side, giving its extension $w$.  The Hermitian part of the
+Schur form on $v$ is at least
+$(1/4-\|J\|)\|w\|^2\ge(1/4-\|J\|)\|v\|^2$.
+This argument works through a proposed first breaking update as
+soon as its additional signed error is $o(1)$.
+
+Here are the inverse bounds justifying the use of the increment tests
+with this margin. The transformed lag cap implies
+$q_i/p_i=1+O(t^{.42\delta})$ by \cite[(43)]{AC}.
+Consequently $|K_\mathrm{cur}|p=q$ and symmetry imply
+$\|K_\mathrm{cur}\|\le1+O(t^{.42\delta})$ by the weighted row test.
+For $P_0=(I+K_\mathrm{cur})/2$ we have
+$\|P_0\|^2\le7/8+o(1)$ and $|P_0|p\le(1+Ct^{.42\delta})p$.
+In \cite[Lemma 5.2]{AC} tilt $P_0$ instead of $K_\mathrm{cur}$.
+The diagonal identity term has zero tilt error, so the same
+$O(t)$ perturbation and the short-power absolute row estimates give
+the exponential entry bound and logarithmic row bound for
+$(I-K_\mathrm{cur})^{-1}=\frac12\sum_{j\ge0}P_0^j$.
+These are the bounds used in \cite[Lemmas 4.4--4.7 and
+Proposition 4.8]{AC}, together with bounded norm of $K_\mathrm{cur}$.
+In particular (47) there gives an additional signed error of norm
+$O(t^{\delta/4})$ from a single deletion. The post-update diagonal
+jump is $O(t^{\delta/2})$ by (34) and the fourth-row cap.
+This verifies the same inverse estimates for the prospective update
+in Lemma 5.3 without using any of its post-update fine caps.
+Thus the local tests of Section 5 still apply.
+
+At the end of a sweep eliminate all bit ports. With $J=0$ the
+resulting complex kernel is
+\[
+    f_\vartheta(K)=\vartheta K(I-(1-\vartheta)K)^{-1}.
+\]
+This follows by block elimination in $I-QKQ^\top$. The inverse on
+deleted coordinates is uniformly bounded by the Hermitian-part
+margin, also after adding $J$. Hence the endpoint differs from this
+formula by $O(t^{.10\delta})$ in norm. In particular
+\[
+ \|f_\vartheta(K)\|\le
+ \frac{\vartheta}{1-(1-\vartheta)3/4}\|K\|
+   \le (4/7+o(1))\|K\|.
+\]
+The subsequent clearing compresses the kernel up to $O(t^{.10\delta})$
+by \cite[Proposition 7.3, (132)]{AC}, and the reset costs
+$O(t^{.35\delta})$ by (151) there.  For the first reset, even if
+the norm exceeds $1/2$, it is now below $.60$. Lemma 5.2 gives
+the inverse row bound and the proof of Proposition 7.4, equations
+(152)--(153), uses only this row bound, the dissipative bounds and
+small lag for the fixed-point argument. Thus after one stage the
+Hermitian-part hypothesis is restored with slack. After two stages
+we have $\|K\|\le1/3$ since $(4/7)^2<1/3$. Take $\lambda$ small
+enough to absorb all errors in these strict margins. The endpoint
+bound then preserves $1/3$, or one may use the summable norm
+increments of \cite[Proposition 7.5]{AC} with the slack just obtained.
+
+\paragraph{Exposures and clearing.}
+Use the trials of \cite[Sections 5.3, 6 and 7]{AC}.  A true digit query
+now reveals the next step of Lemma~\ref{lem:variancelevels}. For a
+coupled active site the current conditional mean is the installed
+real value. The new mean increment divided by $\sqrt{1-\vartheta}$
+has conditional mean zero, variance $t_n$ and absolute value at most
+$C\sqrt{t_n}$, as required in (33) there. In particular the expansion
+(35) needs no symmetry. For pending sites and retries use auxiliary
+independent fair signs times $\sqrt{(1-\vartheta)t_n}$ in physical
+units. The status and rollback rules are unchanged. Previously
+queried information stays in the history, and no affected site
+is subsequently treated as coupled until it has been permanently
+removed from the active set. Whole residual queries may expose the
+entire underlying site data. Conditional independence at unqueried
+sites follows by the proof of \cite[Lemma 2.2]{AC}: use independent
+random seeds for each successive conditional split, and a query
+reveals only the required block of seeds. The site and query type
+are chosen before that exposure. This factorization at finite
+histories extends to an almost surely finite stopping time by
+partitioning by its value. Thus a later query uses the conditional
+law given the recorded prefix, even though that law can depend on it.
+
+Stop scheduling clearings after
+$J_0=\lceil C_1\log_4\log N\rceil$ in the stage index $n$, where
+$C_1$ is fixed sufficiently large. For the early probability bounds
+only, couple a Gaussian suffix by replacing a standard normal $Z$
+on $|Z|>\log N$ by its sign times an independent diffuse positive
+variable supported in $[0,4\log N]$ with second moment
+$\E(Z^2\mid |Z|>\log N)$. Such a variable is obtained by rescaling
+a uniform variable on $[1,2]$, by the Gaussian tail bound.
+The truncated input is centered, variance preserving and atomless.
+A heat query at a coupled site now gives a centered residual of
+variance $t_n$ bounded by $C\sqrt{t_n}$, since
+$\sqrt v\log N=o(\sqrt{t_{J_0}})$. This is \cite[(89)]{AC} with
+zero offset. The core estimates accept arbitrary true core values,
+and the selected heat pivot is fresh by the same geometry as in
+\cite[Lemmas 7.1--7.2]{AC}. For the actual run abort on observing
+an oversized Gaussian in a full query, including in a core.
+The two constructions agree unless one of the underlying normals
+exceeds the cutoff, of probability at most $2N e^{-(\log N)^2/2}$.
+We have not conditioned on a test of unrevealed values.
+
+\paragraph{Uniformity and probability bounds.}
+As in \cite[Proposition 2.1]{Goel26}, allow
+$.24\le\vartheta\le .625$ in the one-step analysis. Both port
+weights are bounded below. The initial duplicated fourth-row bound
+in \cite[Lemma 4.1]{AC} is $.76t^{1+\delta}$ instead of
+$.75t^{1+\delta}$, still strictly within the cap of Lemma 5.5.
+For reserve rows and columns the multiplier remains $\vartheta^2$.
+Hence the endpoint margin $.7$ in Proposition 5.8 persists since
+$\sup_\vartheta\vartheta^{1-\delta}<.7$. The sharp diagonal
+coefficient is recovered as in Proposition 7.5 since
+$\inf_\vartheta(\vartheta^\kappa-\vartheta)>0$.
+For the volume term in Lemma 4.3 one has
+$N^{-1}\le t_n^{1+\delta+\kappa}$. The powers lost to overlaps
+in (132)--(134) use $d\nu=10^{-5}\delta$ in all dimensions.
+
+Partition each coordinate into intervals of lengths between $4^{6n}$
+and $2\cdot4^{6n}$ by distributing the remainder. Enlarge the
+rectangular tiles by one and two tile widths for the two test boxes
+in \cite[(73)]{AC}. The cutoffs have slopes $O(4^{-6n})$, the
+overlap is bounded, and the interval Poincar\'e inequality in each
+coordinate gives the same estimates in Lemma 5.4. The spatial tests
+fit since $4^{6(n_0+k_*)}=O(N^{6\theta})=o(L)$.
+The clearing and witness radii through $J_0$ are bounded by a
+constant times $4^{10J_0}$, only polylogarithmic in $N$.
+In particular the metric bound (128) and the active count of Lemma 7.2
+apply. With the preceding changes the stage induction of
+\cite[Proposition 7.5]{AC} applies with $t_n\asymp4^{-n}$ and
+$t_{n_0}\asymp\lambda^2$.
+
+The conditional one-label bound (155) and witness recursion (159)
+of \cite{AC} therefore give a pending probability at most
+$\exp(-4^{cJ_0})$ per site at the cutoff, for a fixed $c>0$.
+Abort if any pending site then remains or any later first trial fails.
+By the argument of (162)--(163) the probability cost is at most
+$O(N\log N)\exp(-4^{cJ_0})$, decreasing $c$ if necessary.
+Take $c C_1>2$. This proves the required success estimate.
+The metric stays fixed after $J_0$, giving ordinary diameter at most
+$2t_{J_0}^{-1.03}$ for each zero-cost component. On success there
+are only terminal and coupled active sites, with the claimed
+conditional laws.
+\end{proof}
+
+\subsection{Discrete continuation}
+
+\begin{proposition}[Continuation on the fixed active set]\label{prop:accontinue}
+Fix $0<a<.005$ and let
+\[
+ h=N^{-1+a},\quad \delta'=.85a,\quad \kappa'=.005\delta'.
+\]
+Suppose on success in Proposition~\ref{prop:acstop} that a reset
+at energy $u$ and height $s_*+h$ has been obtained using only the
+stopped history, with the same real potentials,
+$\mathcal B(s_*+h,\delta',\kappa')$ and $\|K\|\le .40$.
+Conditionally on this history, with overwhelming probability one
+can continue to $v-s+h$, retaining fresh conditionally independent
+suffixes at all active sites after revealing level $J$. Alternatively,
+for any pattern in \eqref{eq:aclaw} one can continue all the way
+to $h$, installing the final values at every site. The active set
+stays fixed. The resets at all endpoints satisfy
+$\mathcal B(t,\delta',\kappa')$ with fixed enlarged constants and
+$\|K\|\le .45$. Over each sweep including its reset, $r$ and all
+entries of $G_0$ change by $O(t^{.35\delta'})$ from the initial
+height $t$ of that sweep. During the sweep the fourth-row bound in
+\eqref{eq:acbounds} holds up to a fixed factor at the starting height.
+The assertions hold simultaneously for polynomially many admissible
+choices of $(u,h)$ with the same remaining site data. For freshness
+at level $J$ all these runs stop before querying the suffixes.
+\end{proposition}
+
+\begin{proof}
+The global trial in \cite[Proposition 2.2]{Goel26} applies. We give
+the input checks and quantitative estimates for the present laws.
+Through level $J$ take heights $\sigma_k-s+h$, with successive
+ratios $1/4+O(N^{-.2})$. The conditional increments of
+Lemma~\ref{lem:variancelevels} give precisely the variance spent.
+After level $J$ set $b_\ell=(v-s)4^{-\ell}$. On an original site
+($s=0$), continue the level construction. On a Gaussian site use
+increments of the given Brownian motion of variances $3b_\ell/4$.
+At height $b_\ell+h$ with $1/3\le h/b_\ell\le4/3$ use the entire
+remaining centered residual in one step down to $h$. These choices
+give ratios $\vartheta\in[.24,.625]$ throughout. At each step
+divide the real increment by $\sqrt{1-\vartheta}$ to get a centered
+input of conditional variance $t$. Original inputs are bounded by
+$C\sqrt t$. For estimates couple the Gaussian increments separately
+to the variance-preserving truncation above. The total probability
+cost is at most $2N(1+O(\log N))e^{-(\log N)^2/2}$ per run. The
+normalized inputs then have magnitude $O(\sqrt t\log N)$ and
+conditional absolute moments $O_j(t^{j/2})$ for each fixed $j$.
+
+Use just one uniform permutation of all $N$ sites in each sweep and
+skip terminal slots. No retries are needed. Write
+$\delta_1=\delta'$, $\kappa_1=\kappa'$, $\beta=.42\delta_1$ and
+$H_*=t^{1+\delta_1}$. The Schur identities and update tests are
+\cite[(27)--(42), (75)--(76)]{AC}. For the form test use the whole
+torus in both boxes of (73) with cutoff one. The map
+$(\alpha,w)\mapsto\alpha+w|_\mathrm{ports}$ modulo constants, with
+squared norm $\|\alpha\|_2^2+(\lambda^2t)^{-1}\|\nabla w\|_2^2$
+on its domain ($w$ modulo constants), has quotient norm given by
+the square root of (8) there. Thus the form bound and its converse
+of Lemmas 5.4--5.5 have no spatial tails. The volume and low-mode
+estimates of Lemma 4.3 retain their slack, since
+\[
+  N^{-1}\le t^{1+\delta_1+\kappa_1},\qquad
+  tH_*^{1/3}\le t^{\kappa_1}H_*.
+\]
+Indeed $(1-a)(1+\delta_1+\kappa_1)<1$ and
+$(1+\delta_1)/3>\delta_1+\kappa_1$.
+Starting at $\|K\|\le .45$ the Schur contraction following (41)
+keeps a fixed norm margin under the signed cap.  For $(I-K)^{-1}$
+the first $C\log N$ powers have bounded absolute row sums by
+$|K|p=q$ and $q_i/p_i=1+O(t^\beta)$ on the surviving ports.
+The rest sum to a bounded row norm by the operator margin and
+dimension factor $\sqrt{2N}$.
+
+We record how the conditional estimates survive up through the first
+breaking update. The coefficient $\gamma_x$ in (34) is $O(\log N)$,
+as the correction to one in its denominator is $O(\sqrt t\log N)$.
+Expansion using the bounded scaled moments through order six gives
+(35), in particular
+$\E\gamma_x=-\sqrt t(g_{xx}-r_x)+O(t)$ given the prestate and the
+slot, with $g$ in port coordinates. The means in (46),(48),(60)
+therefore have the same bounds. The square sums of (47),(49),(50)
+lose at most four logarithmic factors since the corrections are
+quadratic in $\gamma_x,\overline{\gamma_x}$. In (57)--(65) the
+forcing (59) and the bounds (63),(64) each cost at most two
+logarithmic factors, with a power gain still left in the contraction
+in (63) after using the inverse row bound. The fourth-row proxy (66)
+costs at most four logarithmic factors and its square at most eight.
+All these losses are absorbed by strict power margins since
+$t=O(N^{-\theta})$. At a prospective first failure (34) gives
+a diagonal jump $O(t^{\delta_1/2}\log N)=o(t^\beta)$, and (47)
+gives a signed error of norm $O(t^{\delta_1/4}(1+\log N)^2)=o(1)$.
+This also verifies the inverse bound for that update.
+
+For completeness, follow each physical inverse entry on its two
+reserve ports $i,k$ as in \cite[Proposition 2.2]{Goel26}. When a
+bit port $x$ is deleted its increment is
+$-\vartheta^{-1/2}\gamma_x h_{ix}h_{xk}/\sqrt t$, where
+$h_{ij}=\sqrt t\,g_{ij}$ in the port notation of \cite[(28)]{AC}.
+Over every subset of possible next slots the sum of absolute
+conditional means is $O(t^\beta)$ by (35),(43) and row
+Cauchy--Schwarz. The sum of conditional second moments is at most
+\[
+  C t^{-1}\left(\sum_x |h_{ix}|^4\sum_x |h_{kx}|^4\right)^{1/2}
+  \le C t^{\delta_1}.
+\]
+The individual jumps are $O(t^{\delta_1/2}\log N)$.
+
+Stop at the first failed test, including the offending update.
+Averaging over the remaining slots costs at most $1+\log N$ after
+summation. For clarity, the resulting bounds from
+\cite[Proposition 4.8 and Lemmas 5.6--5.7]{AC} and the entry
+estimate are as follows, up to fixed logarithmic factors in the
+first three columns.
+\[
+\begin{array}{c|cccc}
+ &\text{total bias}&\text{variance}&\text{jump}&\text{budget}\\ \hline
+ \text{lag}&t^{\delta_1/2}&t^{\delta_1}&t^{\delta_1/2}&t^{.44\delta_1}\\
+ \text{signed and form}&t^\beta&t^{\delta_1/2}&t^{\delta_1/4}&t^{.125\delta_1}\\
+ \text{row proxies}&t^{\kappa_1}&t^{\kappa_1}&t^{\kappa_1/2}&t^{.0005\delta_1}\\
+ \text{physical entries}&t^\beta&t^{\delta_1}&t^{\delta_1/2}&t^{.40\delta_1}
+\end{array}
+\]
+Bias and jump save powers against each budget and the variance saves
+a power against its square. The maximal inequality therefore absorbs
+the polynomial dimensions and all $O(N^2)$ entry tests. With
+overwhelming probability the tests exclude a first cap failure by
+Lemma 5.5. The lower bound on the reserve weights transfers the
+fourth-row bound to physical rows throughout.
+
+At the endpoint before reset Proposition 5.8 of \cite{AC} gives
+lag $O(t^\beta)$, fourth-row sums at most $.7(\vartheta t)^{1+\delta_1}$,
+signed norm increase $O(t^{.10\delta_1})$, and
+\[
+ X_\mathrm{new}=(1+O(t^{.10\delta_1}))
+     \big(\vartheta X_\mathrm{old}+(1-\vartheta)D_p^{-2}\big)
+\]
+in the two-sided form sense on neutral vectors, with the old $p$.
+The fixed-point proof of Proposition 7.4 there gives reset cost
+$O(t^{.35\delta_1})$ in entries, signed norm, relative form error
+and $r$, and $O(t^{.10\delta_1})$ in normalized fourth norm.
+The sharp coefficient is restored by
+$\inf_\vartheta(\vartheta^{\kappa_1}-\vartheta)>0$.
+The spatial term is multiplied by $\vartheta$ up to summable errors
+and the rough diagonal bound follows by convex combination.
+All costs sum to $o(1)$ from the initial height $O(N^{-\theta})$,
+preserving the $.45$ norm bound. The union over $O(\log N)$
+sweeps and a polynomial mesh needs only each run's conditional
+law given the starting history. This proves the proposition.
+\end{proof}
+
+\subsection{A local bound for the full residual}
+
+We adapt the comparison and disjoint-occurrence argument of
+\cite[Proposition 8.3, pp.~42--46]{YY}, as in \cite{Goel26}.
+The change of variables in \cite[(8.19)--(8.20)]{YY} uses a joint
+density in as many variables as the order of a minor. We give an
+elimination argument that needs only the interval bound
+\begin{equation}\label{eq:boxfrost}
+ \Pr(V_j\in I')\le C_F |I'|^{\alpha_F}
+ \quad\text{for every interval } I'\subset\R,\qquad
+ p=\alpha_F/2,\qquad 0<\alpha_F\le 1 .
+\end{equation}
+Here $V_j$ is the actual diagonal, including $\lambda$, and
+$p$ in this subsection denotes a scalar moment order.
+The bound is for the independent, unconditional site variables in
+Section~\ref{sec:laws}.
+
+\begin{lemma}[Weighted elimination]\label{lem:boxelim}
+Let $A$ be a deterministic real square matrix, let $J$ be a set of
+$k\ge1$ indices, and vary its diagonal on $J$ by independent additions
+$V_j$ satisfying \eqref{eq:boxfrost}. Write $T$ for the inverse of
+the resulting matrix, $y=Tz$ for a deterministic real vector $z$,
+and $\mathcal R\supset J$ for a set of at most $2k$ indices.
+Fix numbers $d_l>0$ for $l\in\mathcal R$. On the event
+\[
+ \mathcal{U}=\{T\text{ exists},\quad
+ |y_l|\le 2d_l\ (l\in\mathcal R),\quad
+ |y_j|\ge d_j/2\ (j\in J)\}
+\]
+put $B_{lj}=T_{lj}d_j/d_l$ for $l\in\mathcal R$, $j\in J$.
+Then
+\[
+ \E\left[\one_{\mathcal{U}}
+    \max_{\substack{I'\subset\mathcal R\\|I'|=k}}
+              |\det B_{I'J}|^p\right]\le (C k^4)^k ,
+\]
+where $C$ depends only on \eqref{eq:boxfrost}. An integrand with
+a failed invertibility condition is set to zero.
+\end{lemma}
+
+\begin{proof}
+Retain separate lists of equations and unknowns. In a reduction we
+may have fixed some coordinates of $y$ and dropped equally many
+equations. A surviving parameter $V_j$ still occurs only in equation
+$j$, in the term $V_j y_j$, even if $y_j$ is now fixed. The reduced
+inverse has rows indexed by the remaining unknowns and columns by
+the remaining equations. Let $J'$ be the remaining parameter set,
+$n=|J'|$, and let $\mathcal R'$ be the remaining output rows in
+$\mathcal R$. At depth $k-n$ keep the upper bounds on $\mathcal R$
+and the lower bounds on $J$ also for the fixed coordinates, relaxing
+the normalized bounds $2$ and $1/2$ by $(k-n)/(8k)$ outwards.
+Write $M_n$ for the largest absolute $n$-minor on
+$\mathcal R'\times J'$ of the weighted reduced inverse, with
+$M_0=1$.
+
+On the current event select an entry $(i,j)$ of largest modulus
+$P=|B_{ij}|$. We may suppose $P>0$. Drop equation $j$ and
+prescribe $y_i$. The new matrix is invertible by the cofactor
+identity. Its inverse, on the remaining rows and columns, is
+\[
+ T'_{lm}=T_{lm}-T_{lj}T_{im}/T_{ij}.
+\]
+It depends on neither $V_j$ nor the prescribed value. Including
+the prescribed coordinate on the right hand side, the change
+of solution at a remaining output $l$ is
+\[
+     y'_l-y_l=(T_{lj}/T_{ij})(y'_i-y_i).
+\]
+Indeed the original matrix times the solution difference vanishes
+outside equation $j$. The pivot choice gives
+$|T_{lj}/T_{ij}|\le d_l/d_i$. Thus one can round $y_i/d_i$ to a
+point of a fixed mesh of step $1/(8k)$ in $[-3,3]$, using at most
+$Ck$ choices, and satisfy the next relaxed bounds. Also
+\[
+                         M_n\le nP M_{n-1}.
+\]
+For this inequality subtract from each column $m\ne j$ the
+$j$-th column times $B_{im}/B_{ij}$ and expand along column $j$.
+The new entries off row $i$ are the weighted entries of $T'$,
+and row $i$ vanishes outside column $j$. This works even for a
+maximizing minor omitting row $i$.
+
+For fixed possible $i,j$, condition on all remaining parameters
+except $V_j$. Where the reduced system is invertible, $y_i/d_i$
+is fractional linear in $V_j$ by Cramer's rule, and
+\[
+ \left|\partial_{V_j}(y_i/d_i)\right|
+       =|B_{ij}|\,|y_j|/d_j\ge |B_{ij}|/4
+\]
+on the current event. These facts include the case of fixed $y_j$
+by the retained term $V_j y_j$. For $u>0$, the set where the
+absolute derivative exceeds $u/4$ and $|y_i/d_i|\le3$ is covered
+by at most two intervals of length at most $24/u$, by monotonicity
+on either side of the possible pole (each monotone branch has output
+range of length at most $6$ and derivative of modulus at least $u/4$). A constant function gives the
+empty set. Consequently the conditional $p$-moment of $|B_{ij}|$
+restricted to the current event is at most $C$, by integrating
+$\min(1,C u^{-\alpha_F})$ against $p u^{p-1}\,du$.
+
+Sum over at most $2k^2$ pivots and $Ck$ mesh values. For each
+fixed choice, the next event and $M_{n-1}$ are independent of the
+eliminated parameter. We can therefore integrate out that parameter
+using the last bound. Each step costs at most $C k^3 n^p\le C k^4$.
+Iteration proves the result.
+\end{proof}
+
+\begin{proposition}\label{prop:acresidual}
+For every fixed $B_0,\xi>0$, with overwhelming probability for
+each of the comparison laws of Section~\ref{sec:laws}, all boxes
+of radius $(\log N)^{B_0}$ and all $u\in I$ satisfy
+\[
+                \|(H-u)f\|_2\ge N^{-\xi}\|f\|_2
+\]
+for every $f$ supported in the box. Use the same statement on a fixed slight enlargement of $I$ inside the free band by taking the coupling small there. The norm on the left includes
+sites adjacent to the support.
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+ r_0=\xi\log N/20,\qquad R_0=\lfloor\sqrt{r_0}\rfloor,\qquad
+ S=\lceil4(\log N)^{B_0+2}\rceil,\qquad
+ D_*=\lceil100/p\rceil .
+\]
+At a possible maximizer of $|f|$ take a comparison torus $Q$ of
+$K=M^d\asymp r_0^{P_*}$ sites, using the same diagonals in a local
+cube. Fix $P_*>1$ so large that $M>10S$ and the ball $B_S$ about
+the center has at most $K^{p/(200d)}$ sites. This ball contains
+the entire support, all its neighbors and every path of $R_0$ steps
+of length at most two from the center. For a deterministic real $u$
+in the slightly enlarged energy interval write
+\[
+ T=(H^Q-u)^{-1},\qquad \tau=K^{-20D_*},\qquad
+ C_Q=\tau(H^Q-u+i\tau)^{-1}.
+\]
+All real principal inverses used at a fixed energy exist almost surely,
+by successive conditioning on atomless independent diagonals and
+scalar Schur complementation. We write $s_j$ for singular values in
+decreasing order.
+
+\paragraph{Ordinary minors.}
+For every deterministic subset $U\subset Q$ and $a>0$,
+\begin{equation}\label{eq:boxdet}
+ \E|\det T_{UU}|^p\le C^{|U|},\qquad
+ \E|\det(I+ia T_{UU})|^p\le (1+C a^p)^{|U|}.
+\end{equation}
+Removing $j\in U$ factors the first determinant into $T_{jj}$
+times the corresponding minor of the resolvent with site $j$
+deleted. Conditionally $T_{jj}=(V_j-c)^{-1}$ with $c$ fixed,
+whose $p$-moment is uniformly bounded by \eqref{eq:boxfrost}.
+Iteration proves the first estimate. Principal expansion and
+subadditivity of the $p$-th power give the second. For a real
+symmetric matrix $R$, the modulus of $\det(I+iaR)$ dominates
+every initial product of singular values of $aR$.
+
+\paragraph{Comparison path estimate.}
+For paths $\gamma$ as above with strictly increasing first
+coordinate, let $L_\gamma$ be their vertex sets. For every
+fixed integer $b\ge0$ and $D'>0$ we claim
+\begin{equation}\label{eq:acpath}
+ \Pr\left\{\exists\gamma:\ 
+   s_{b+1}((C_Q)_{Q\setminus B_S,L_\gamma})\le K^{-100D_*}
+   \right\}\le K^{-D'}.
+\end{equation}
+First take the original site law on $Q$. Use
+Proposition~\ref{prop:acstop} at volume $K$ with
+$0<\theta_Q<\min(1/(20d),1/(10P_*),.005)$.
+At the stopping height $s_*\asymp K^{-\theta_Q}$,
+$s_*^{-1.03}=o(\sqrt{R_0})$ and $s_*\sqrt{R_0}$ tends to
+infinity by a power. The collapsed-distance bound and
+\cite[Lemma 5.1, (68)]{AC} therefore give $o(1)$ entries of
+the active inverse for active pairs separated by $\sqrt{R_0}$.
+Use a fixed admissible continuation exponent $0<a_0<.005$
+and put $h_Q=K^{-1+a_0}$. As in \cite[Lemma 8.2]{YY},
+rescale $r$ by $\rho=s_* /(s_*+h_Q)$ at the new height
+$s_*+h_Q$, leaving the inverse unchanged. The lag is
+$O(h_Q/s_*)$, the Ward form scales by $\rho$, and the signed
+matrix by $1/\rho$. The contraction in
+\cite[Lemmas 4.7--4.8]{YY} costs $O((h_Q/s_*)\log K)$ in
+entries and relative form error. Its row error in fourth norm
+is of this order times $s_*^{-1/4}$ by Ward. These changes
+fit the slack in the weakened exponents for
+Proposition~\ref{prop:accontinue}. The signed norm remains
+below $.40$. Continue on the fixed active set $A$ all the way
+to $h_Q$ installing the original site potentials. The entry errors
+sum to $o(1)$ over the geometric heights. Thus with overwhelming
+probability in $K$ the full inverse
+\[
+ Z=(H^Q-u-h_Q\diag_A r)^{-1}
+\]
+has $\Im Z_{xx}\ge c$ on $A$, and $Z_{xy}=o(1)$ for the
+separated active pairs. Also $\|Z_{AA}\|\le C/h_Q$ by
+dissipativity of the active Schur complement.
+
+Each path has at least $c R_0$ active vertices. Indeed join its
+successive points by shortest paths. A step with two terminal
+endpoints has zero collapsed cost, and the total cost is at most
+four times the number of active vertices, whereas it is at least
+$R_0/2-o(R_0)$. By strict increase of the first coordinate we can
+choose any fixed number of active vertices mutually separated by
+$\sqrt{R_0}$. On their coordinate span $\Im Z\ge c'I$ in
+compression. Hence for vectors $g$ there, by Ward and
+$Z=T+h_Q Z(\diag_A r)T$,
+\[
+   c'\|g\|^2\le C h_Q\|(Zg)_A\|^2\le C' h_Q\|Tg\|^2 .
+\]
+Use \eqref{eq:boxdet} for $(U,a)=(Q,K^{-D_*})$ and
+$(B_S,K^{-1/(100d)})$. Both right sides of the second estimate
+are bounded. Outside probability $K^{-D'-2}$, each of $T$ and
+$T_{B_SB_S}$ has at most a fixed $j=j(D',p,d)$ singular values
+above $K^{2D_*}$ and $K^{1/(50d)}$, respectively, by Markov's
+inequality on their initial products. Choose $b+1+2j$ separated
+vertices and exclude both exceptional right singular spaces,
+extending the second by zero. On a subspace of dimension at least
+$b+1$ this gives
+\[
+ \|(C_Qg)_{Q\setminus B_S}\|
+ \ge \big\{\tau(c'' h_Q^{-1/2}-K^{1/(50d)})
+                    -\tau^2 K^{4D_*}\big\}\|g\|.
+\]
+Here $C_Q=\tau T(I+i\tau T)^{-1}$ on the retained spectral modes
+of $T$. The bound exceeds $2K^{-100D_*}\|g\|$ for large $K$.
+This proof works simultaneously for all paths. In particular the
+conclusion after min--max concerns just the physical potentials.
+
+For the comparison laws on $Q$ use the original common prefixes
+at the scale chosen for volume $N$, as in \cite{Goel26}. The
+maximum diagonal difference from the original sample on $Q$
+is $O(\sqrt v\log N)$ with overwhelming probability in $N$
+by the conditional tail bounds. This changes $C_Q$ in norm by
+at most $O(\tau^{-1}\sqrt v\log N)=o(K^{-100D_*})$. This proves
+\eqref{eq:acpath}, uniformly in each deterministic pattern.
+
+\paragraph{Control of weighted minors.}
+Fix $A_0>1$ and a deterministic real source $z$ with
+$\|z\|_2\le1$. Set
+\[
+ y=Tz,\quad
+ f_x=\max\{-3r_0,\min\{\log|y_x|,-2r_0\}\},\quad
+ D_y=\diag(e^{f_x}),\qquad H_1=10(A_0+1)r_0/p
+\]
+with $\log0=-\infty$. By \eqref{eq:boxdet} at $a=K^{-D_*}$,
+except with probability at most $e^{-3A_0r_0}$,
+$|\det(I+i a T)|\le e^{H_1}$. All order-$k$ minors of $T$
+then have modulus at most $e^{H_1}K^{D_* k}$, by the
+exterior-power norm bound. Also $\|y\|_\infty\le e^{H_1}K^{D_*}$.
+
+Consider row and column sets $I',J$ of size $k\ge1$ with
+$|y_i|\le e^{-2r_0}$ on $I'$ and $|y_j|>e^{-3r_0}$ on $J$.
+On the preceding event choose $d_l$ on $I'\cup J$ by rounding
+$\max(e^{-3r_0},|y_l|)$ down on the dyadic grid starting at
+$e^{-3r_0}$. There are at most $K$ possible values per coordinate
+for all sufficiently large $K$, since $r_0=O(K^{1/P_*})$.
+For each fixed grid assignment, condition off $J$ and apply
+Lemma~\ref{lem:boxelim}. By Markov's inequality and a union
+bound the probability of any failure of
+\[
+         \left|\det(T_{ij}d_j/d_i)_{i\in I',j\in J}\right|
+                    \le e^{H_1}K^{D_* k}
+\]
+on the corresponding amplitude event is at most
+\[
+   e^{-pH_1}\sum_{k=1}^K K^{4k}(C k^4)^k K^{-pD_* k}
+                    \le e^{-3A_0r_0}.
+\]
+Thus the same bound with an extra $2^k$ holds for the
+corresponding minors of $D_y^{-1}TD_y$, since $d_i\le e^{f_i}$
+on these rows and $e^{f_j}\le 2d_j$ on these columns.
+For a general minor first expand along columns with
+$|y_j|\le e^{-3r_0}$, then along remaining rows with
+$|y_i|>e^{-2r_0}$. Both removed determinants have weight ratio
+at most one, so use the ordinary estimates there. Use the
+weighted estimate for the remaining determinant and take empty
+determinants as one. There are at most $4^k$ terms. We have
+proved simultaneously for all order-$k$ minors the bound
+\begin{equation}\label{eq:boxweighted}
+              e^{3H_1} K^{(D_*+1)k}
+\end{equation}
+outside probability $e^{-2A_0r_0}$.
+
+\paragraph{Disjoint witnesses.}
+Put $B_1=\tau D_y^{-1}TD_y$ and
+$B_2=D_y^{-1}C_QD_y=B_1(I+iB_1)^{-1}$.
+As in \cite[(8.21)--(8.23)]{YY}, \eqref{eq:boxweighted} and
+the Hilbert--Schmidt bound on the exterior powers give
+\[
+ \prod_{j\le k}s_j(B_1)\le e^{3H_1}K^{-16D_*k},\qquad
+ \prod_j(1+s_j(B_1))\le 2e^{3H_1}.
+\]
+The second inequality follows by binomial summation.
+Since $|\det(I+iB_1)|\ge1$ by similarity and
+$s_j(I+iB_1)\le1+s_j(B_1)$, the first $k$ singular values
+of $(I+iB_1)^{-1}$ have product at most $2e^{3H_1}$.
+Submultiplicativity on exterior powers and another binomial
+sum give $\prod_j(1+s_j(B_2))\le4e^{6H_1}$.
+
+For $F\ge0$ define
+\[
+ L_F(b)=\tfrac12\log
+ \frac{\det(D_y^2+e^{2b}I+F)}{\det(D_y^2+e^{2b}I)},\qquad
+ F_*=C_QD_y^2C_Q^*.
+\]
+For $b<c$ the drop $L_F(b)-L_F(c)$ is increasing in $F$, by
+differentiation in positive directions and reversal of the
+matrix order under inversion. For $F_*$ the total drop is
+$\tfrac12\log\det(I+B_2B_2^*)\le6H_1+\log4$.
+Take $w=1000D_*\log K$ and choose intervals $[t-w,t+w]$
+inside $(-3r_0,-2r_0)$ with centers $4w$ apart. There are
+at least $r_0/(5w)$ such intervals for large $N$. Put
+\[
+ X_t=\{x:f_x<t-w\},\qquad Y_t=\{x:f_x>t+w\}.
+\]
+If $k$ singular values of $(C_Q)_{X_tY_t}$ exceed
+$K^{-300D_*}$, let $U$ contain the corresponding orthonormal
+right singular vectors extended by zero. Then
+$F_*\ge F'=e^{2(t+w)}C_QUU^*C_Q^*$.
+Using $\|C_Q\|\le1$ at the upper endpoint and retaining
+the rows in $X_t$ at the lower, the determinant lemma gives
+\[
+ L_{F'}(t+w)\le \tfrac{k}{2}\log 2,\qquad
+ L_{F'}(t-w)\ge \tfrac{k}{2}\log(1+e^{4w}K^{-600D_*}/2).
+\]
+The drop is at least $kw$. Consequently, for
+$b=\lceil 2000(A_0+1)/p\rceil$, at least $\lfloor r_0/(20w)\rfloor$
+of the disjoint intervals have
+$s_{b+1}((C_Q)_{X_tY_t})\le K^{-300D_*}$.
+We append zero singular values as needed.
+
+Suppose now that $|y|\ge e^{-r_0}$ along some path and
+$|y|\le e^{-4r_0}$ off $B_S$. Enlarge the event in
+\eqref{eq:acpath} by the alternative $\max_{x\in Q}|V_x|>K^5$.
+On the cap, each of these intervals gives a witness for the
+enlarged event, using only the diagonals in $Q\setminus(X_t\cup Y_t)$.
+Indeed change the other diagonals first on $X_t$, then on $Y_t$.
+For a change $\Delta$ on $X_t$ the resolvent identity multiplies
+the cross block on the left by
+$I-\tau^{-1}(C_Q^\mathrm{new})_{X_tX_t}\Delta_{X_t}$.
+The change on $Y_t$ gives a right multiplier in the same way.
+Unless the new cap fails, both norms are at most
+$1+2K^5/\tau$. Thus a rank-$b$ approximation retains error
+at most $(1+2K^5/\tau)^2K^{-300D_*}\le K^{-100D_*}$.
+Restrict the rows to $Q\setminus B_S\subset X_t$ and the
+columns to $L_\gamma\subset Y_t$. The witness works for every
+completion of its specified coordinates.
+
+The enlarged event is Borel, with probability at most $2K^{-D'}$
+for each fixed $D'$ for large $K$. Cap failure costs at most
+$C K\exp(-cK^{10})$ by the site tails. The witnesses are disjoint
+because their coordinate sets lie in disjoint level intervals of $f$.
+The product-space inequality \cite[Theorem 6, (21)]{AGH} on the
+completed product probability space bounds the probability of
+this many disjoint witnesses by
+\[
+ (2K^{-D'})^{\lfloor r_0/(20w)\rfloor}\le e^{-A_0r_0}
+\]
+for $D'=10^6 D_*(A_0+1)$. Including cap and weighted-minor
+failures, the stated separation of amplitudes has probability
+at most $3e^{-A_0r_0}$ for a fixed $z$.
+
+\paragraph{Reduction to deterministic sources.}
+We recall the discretization in \cite[(8.26)--(8.29)]{YY}
+to make explicit the dependence on $p$.
+If the proposition fails we can take a real $f$ by separating
+real and imaginary parts, and normalize $\|f\|_\infty=1$ with
+the maximum at the chosen center. Rounding $u$ to a mesh of
+step $e^{-20r_0}$ gives
+$\|(H^Q-u)f\|_2\le e^{-18r_0}$, since the support has
+polylogarithmic size. On the cap, the equation at $x+e_1$
+gives some $x'$ within two steps of $x$ with strictly larger
+first coordinate and
+\[
+   |f_{x'}|\ge \frac{|f_x|-e^{-18r_0}}{2d+|u|+K^5}.
+\]
+Since $R_0\log K=o(r_0)$, we obtain a path on which
+$|f|\ge e^{-r_0}/2$.
+
+Fix $A_1>1$. At each fixed center and mesh energy, outside
+probability $e^{-A_1 r_0}$ we have
+\[
+   \|T\|\le e^{C_2r_0},\qquad
+   \rank P\le m_1,\qquad P=\one_{\{|H^Q-u|\le e^{-6r_0}\}} .
+\]
+Indeed in \eqref{eq:boxdet} use $U=Q$ and $a=K^{-D_*}$.
+On the two failure events the determinant modulus is at least
+$a e^{C_2r_0}$ and $(a e^{6r_0})^{m_1+1}$ respectively.
+Take $C_2,m_1$ sufficiently large in terms of $A_1,p$.
+Then $\|(I-P)f\|_2\le e^{-12r_0}$, so $k=\rank P>0$.
+Some $k$ rows of an orthonormal basis matrix of its range
+have determinant modulus at least $K^{-k/2}$ by Cauchy--Binet,
+and hence least singular value at least $K^{-k/2}$. Solve on
+those coordinates for $Pz=(H^Q-u)Pf$ with
+$\|z\|_2\le K^{k/2}e^{-18r_0}$.
+Then $PTz=Pf$ and $\|(I-P)Tz\|_2\le K^{k/2}e^{-12r_0}$.
+Rounding the nonzero coordinates to spacing $e^{-(C_2+12)r_0}$
+gives a deterministic list of at most $e^{C_3 r_0}$ real
+sources of norm at most one, for $C_3$ fixed in terms of
+$C_2,m_1$. One satisfies $\|Tz-f\|_\infty\le e^{-9r_0}$.
+The path iteration in fact gives $|f|\ge e^{-o(r_0)}$
+along the path, so this $y=Tz$ has both separated amplitudes.
+
+For desired failure $O(N^{-D})$ take $A_1>20+20(D+2)/\xi$,
+then $C_2,m_1,C_3$, and finally $A_0>A_1+C_3+2$.
+A union bound over the list and the $O(N e^{20r_0})$
+choices of center and energy proves the proposition.
+\end{proof}
+
+\section{A matrix local law and absolute continuity}\label{sec:liftlocal}
+
+The proof here and the reduction through Lemma~\ref{lem:aux}
+use the argument of \cite[Sections 3--5]{Goel26}, reproduced in
+adapted form to specify the changes of hypotheses and to retain
+entrywise information. In those estimates the only special
+dimensional inequality after the exploration is $N^{-.75}L^2=o(1)$,
+valid for every $d\ge3$. The terminal minor needs only atomlessness.
+The laws compared throughout share prefixes, with conditional
+residuals bounded by $C\sqrt v$ or Gaussian. We use no density
+bound on these potentials.
+
+We adapt \cite[Sections 8.4--8.5]{YY} to the stopped histories above.
+All assertions at a deterministic energy are uniform in the choice of
+that energy, allowing a fixed small enlargement of the interval at
+intermediate steps. Write $R(z)=(H-z)^{-1}$ for the physical resolvent.
+We use $\langle b\rangle=N^{-1}\sum_x b_x$ for a spatial average.
+For our fixed $d\ge3$ choose $0<\theta<1/(10^4d)$ and set
+\[
+ \Delta=N^{-5\theta},\qquad y_0=N^{-13\theta},\qquad
+ g_x=R_{xx}(E+i y_0),\qquad q_x=\Im g_x.
+\]
+Here and below $g,q$ are computed for the matrix under consideration.
+We distinguish two cases. In the first, the last suffixes at any
+deterministic subset of sites are replaced by independent Gaussians
+of variance $v$, with the other suffixes kept. In the second, all last
+suffixes are independent Gaussians of variance $v-s$,
+$0\le s\le N^{-.9}$. Both retain the prefix histories.
+In particular the first case includes the original law.
+
+\begin{proposition}\label{prop:profile}
+For either case, $\|g\|_\infty\prec 1$. The density of states
+$\rho_\lambda$ of the original infinite-volume model is
+continuous and bounded above and below by positive constants on the
+interval. For $0<a<.005$ there exists $c>0$ such that, with
+overwhelming probability, uniformly for
+$|u-E|\le\Delta/2,\ N^{-1+2a}\le y\le N^{-12\theta}$,
+\[
+ \max_{x,z}|R_{xz}(u+iy)-R_{xz}(E+i y_0)|
+ +\left|(\pi N)^{-1}\Im\operatorname{Tr}R(u+iy)-\rho_\lambda(E)\right|
+ \le N^{-c}.
+\]
+Consequently $N\max_i\|\psi_i\|_\infty^2\prec1$ for normalized
+eigenvectors in the interval. The original infinite-volume resolvent
+has continuous entrywise boundary values on $I$ almost surely,
+and (i) of Theorem~\ref{thm:main} holds.
+\end{proposition}
+
+\begin{proof}
+Take $h=N^{-1+a}$. Start at the energy $E$ and height $s_*$ of
+Proposition~\ref{prop:acstop}. The active set $A$ is now fixed,
+$B=A^c$, and the terminal variables on $B$ have their final values.
+Write $G=M^{-1}$ for the full auxiliary inverse,
+\[
+ M=H_\mathrm{cur}-u-t\operatorname{diag}_A r,\qquad G_0=G_{AA},
+\]
+where $\operatorname{diag}_A$ extends by zero on $B$.
+Denote the starting inverse by $G_*$ and its full diagonal by $g_*$.
+
+\paragraph{Recovery of the terminal equations.}
+Set $U=M_{\cdot B}=(H-u)_{\cdot B}$ and
+$L_B=(U^*U)^{-1}U^*$. Columns belonging to different zero-distance
+components have disjoint supports. Each component has polylogarithmic
+diameter, so Proposition~\ref{prop:acresidual} gives $\|L_B\|\prec1$
+by applying the lower bound separately and summing squares. The
+estimate is simultaneous over the supports. In particular it applies
+to the random choice of $B$ without conditioning the future on a
+regularity event. The rectangular matrix being tested is already known
+at the stopped history. With row restrictions indicated by subscripts put
+\[
+ J_A=I,\quad J_B=-L_B M_{\cdot A},\qquad W_A=0,\quad W_B=L_B.
+\]
+Empty blocks are omitted. Multiplication of $MG=I$ by $L_B$ gives
+$G=JG_{A\cdot}+W$. Symmetry under transpose gives
+\begin{equation}\label{eq:rectlift}
+ G=J G_0J^\top+J(W_{\cdot A})^\top+W .
+\end{equation}
+Both lift matrices have polylogarithmic range and absolute row and
+column sums $\prec1$. Indeed $U^*U$ is block diagonal, and within
+each block polynomial losses in $\log N$ suffice to pass to absolute
+sums. The maximum potential during the continuation is bounded by
+$N^{o(1)}$ with overwhelming probability, using Gaussian maximal bounds
+when applicable. The argument needs no quantitative invertibility of
+the terminal principal minor. At each fixed energy of a finite mesh
+that minor is invertible almost surely, by atomlessness and the
+nonzero determinant polynomial for
+each deterministic subset.
+
+\paragraph{Moving the center.}
+Use the same history on a mesh of spacing at most $N^{-10}$ in
+$|u-E|\le 2\Delta$. Increase $s_*$ to $t=s_*+h$ and replace $r$ by
+$s_*r/t$, leaving $G_*$ unchanged initially. As in
+\cite[Lemma 8.2]{YY}, the lag is $O(h/s_*)$, the Ward form is
+multiplied by $s_*/t$, and the two entrywise squares by $t/s_*$.
+Equation~\eqref{eq:rectlift} gives $\|G_*\|\prec s_*^{-1}$.
+Changing the center to $u$ thus costs $N^{o(1)}\Delta s_*^{-2}$
+in operator norm, which bounds each row change in $\ell^4$ as well.
+The change of $tG_0^{\circ 2}$ in operator norm at fixed height is
+$O(N^{o(1)}\Delta s_*^{-3/2})$ by row Cauchy--Schwarz and Ward.
+
+For the relative form estimate, write $D$ for the initial active
+Ward form and extend a real vector $f$ on $A$ to terminal sites
+by copying one active site of each zero-distance component. Write
+$\Phi$ and $F_f$ for the full and active diagonal multipliers.
+For any fixed polylogarithmic radius $r_0$,
+\[
+ \sum_{\substack{x,y\in A\\\operatorname{dist}(x,y)\le r_0}}
+ |f_x-f_y|^2\le N^{o(1)}D(f).
+\]
+In fact the dual of the rough inverse bound gives
+$f=\alpha+w|_A$ with
+$\|\alpha\|_2^2+(\lambda^2s_*)^{-1}\|\nabla w\|_2^2\le C D(f)$
+by \cite[Lemma 3.1]{AC}. Sum over coordinate paths for $w$ and
+count endpoints for $\alpha$. The same estimate includes the copied
+values, at polylogarithmic multiplicity. Thus
+$\|\Phi J-JF_f\|_{\mathrm{HS}}+\|[\Phi,W]\|_{\mathrm{HS}}
+\le N^{o(1)}D(f)^{1/2}$.
+Using \eqref{eq:rectlift}, $\|G_0\|\le C/s_*$ and
+$\|[F_f,G_0]\|_{\mathrm{HS}}\le C s_*^{-1/2}D(f)^{1/2}$ gives
+$\|[\Phi,G_*]\|_{\mathrm{HS}}\le N^{o(1)}s_*^{-1} D(f)^{1/2}$.
+At the new energy the commutator is this matrix multiplied on both
+sides by $(I-(u-E)G_*)^{-1}$. Its change, compressed to $A$, is
+bounded by $N^{o(1)}\Delta s_*^{-2}D(f)^{1/2}$ in Hilbert--Schmidt norm.
+The relative form error is therefore $O(N^{o(1)}\Delta s_*^{-3/2})$.
+
+The diagonal lag is at most $N^{-3\theta+o(1)}$. Apply the reset
+of \cite[Lemmas 4.7--4.8 and 8.2]{YY} with radius the lag bound times
+$C\log N$. Its relative form cost and entrywise cost are of this
+order, and the row $\ell^4$ cost is at most this order times
+$Ct^{-1/4}$. These errors fit the slack from $\delta=.01$ to
+$\delta'=.85a$ and from $\kappa=.005\delta$ to $\kappa'=.005\delta'$.
+In particular the signed square norm remains below $.40$.
+
+\paragraph{Continuation and removal of the damping.}
+Apply Proposition~\ref{prop:accontinue}. In the all-Gaussian suffix
+case, continue from $t=v-s+h$ to $h$ with independent Brownian
+increments on $A$ of total variance $v-s$. The starting state is
+admissible in the sense of \cite[(8.1)--(8.5)]{YY}. The proof of
+\cite[Proposition 8.1]{YY} applies conditionally. The Schur matrix is
+fixed, the starting scale is at most $2N^{-\theta}$, its ratio to $h$
+grows polynomially, and the row comparison requires only
+$N^{-1}\le t^{1+\delta'+\kappa'}$ for $t\ge h$. Thus the geometric
+partition there uses $O(\log N)$ steps of logarithmic lengths bounded
+above and below, with summable errors. For mixtures the discrete
+continuation already reaches $h$. At all mesh energies use the same
+remaining inputs. A union bound suffices for the conditional estimates.
+
+At each mesh point, at all discrete endpoints and throughout
+the Brownian continuation when used, we have
+\begin{gather}
+ \|G\|\le N^{o(1)}/t,\quad
+ \max_i\sum_j |G_{ij}|^2\le N^{o(1)}/t,\quad
+ \max_i t^2\sum_j |G_{ij}|^4\le N^{o(1)}t^{1+\delta'},\label{eq:rowlift}\\
+ \|G-G_*\|_{\max}+\|r-g_*|_A\|_\infty\le N^{-c}. \label{eq:entrylift}
+\end{gather}
+The first line follows by \eqref{eq:rectlift} and the active estimates,
+using absolute sums of the lift matrices on both sides. For the second,
+the inverse identity for $U^*U$ bounds the change of $L_B$ by
+$N^{o(1)}\Delta$ in absolute sums, by block locality. The active
+potential changes by at most $N^{o(1)}\sqrt{s_*}$ by the bounded
+prefix tails and the Brownian maximum bound. This bounds the changes
+of $J,W$ as well. Multiplication by the starting active maximum entry
+$O(s_*^{-1/4})$ still saves a power. The active entry and reset
+increments sum to a power error.
+
+At the end replace the frozen vector by $g_*|_A$ in the damping.
+The resolvent identity and \eqref{eq:rowlift} give a power error in
+entries, since $h\|G\|\|r-g_*|_A\|_\infty=o(1)$. We obtain
+$Z(w)=(H-w-h\operatorname{diag}_A(g_*|_A))^{-1}$.
+The mesh norm bound $N^{o(1)}/h$ extends to the real interval by
+the resolvent identity, giving
+$\|Z(u)-G_*\|_{\max}\le N^{-c}$ there.
+On the initial state $\|\Im g_*\|_\infty\prec1$. Ward bounds the
+active imaginary part entrywise, $W$ is real, and the imaginary
+part of $J$ has absolute sums $O(N^{o(1)}s_*)$ multiplying entries
+of size at most $Cs_*^{-1/4}$.
+
+For $|u-E|\le\Delta/2$ and $0<y\le N^{-12\theta}$ apply Cauchy's
+formula on the upper half-disk of radius $\Delta$ to
+$(1-w^2/\Delta^2)(Z_{xz}(u+w)-(G_*)_{xz})$ with the difference of
+Cauchy kernels at $iy,-iy$. On the diameter the absolute kernel
+including its normalization is the Poisson kernel. On the arc
+$|1-w^2/\Delta^2|=2\Im w/\Delta$ cancels the dissipative bound
+$1/\Im w$. Thus the error is at most
+$C(N^{-c}+y/\Delta^2+y\|G_*\|_{\max}/\Delta)$, a power saving.
+Ward gives $y\|Z(u+iy)e_x\|^2\le\Im Z_{xx}(u+iy)$ and the
+physical column norm is at most $(1+Ch/y)$ times this column norm.
+The cost at $(x,z)$ to pass to $R$ is at most
+$C(h/y)\sqrt{\Im Z_{xx}\Im Z_{zz}}$ by symmetry and
+Cauchy--Schwarz. The diagonal bounds at $Z$ were obtained first
+from the same formula on the diagonal.
+For $y\ge N^{-1+2a}$ this proves the entry assertion including
+$\|g-g_*\|_\infty\le N^{-c}$. Cover a slightly enlarged bulk interval
+by polynomially many centers. Uniformly there the local spectral mass
+in a radius $y_{\min}=N^{-1+2a}$ is at most
+$2 y_{\min}\Im R_{xx}(u+i y_{\min})\prec y_{\min}$.
+Covering larger intervals and summing dyadic shells at $y_0$ gives
+$\|g\|_\infty\prec1$. Applying the mass bound at eigenvalues and
+taking $a$ arbitrarily small proves the eigenvector assertion.
+The same dyadic sum for the polarized spectral measures gives
+$\max_{x,z}|R_{xz}(E+i y_0)|\prec1$.
+
+\paragraph{Normalization and concentration.}
+Take the expectations in the following definitions at $s=0$ with
+Gaussian suffixes on all sites:
+\begin{equation}\label{eq:profilescalars}
+ m_N=\mathbb E\langle q\rangle,\quad b_N=\mathbb E\langle q^2\rangle,
+ \quad c_N=b_N/m_N^2,\quad d_N=\mathbb E\langle qg\rangle/m_N .
+\end{equation}
+Uniformly in both cases and for any deterministic vector
+$\|b\|_\infty\le1$, with overwhelming probability,
+\begin{equation}\label{eq:profileconcentration}
+ |\langle q\rangle-m_N|+|\langle q^2\rangle-b_N|
+ +|\langle qg\rangle-m_Nd_N|+|\langle bq\rangle-m_N\langle b\rangle|
+ \le N^{-c}.
+\end{equation}
+Indeed couple the matrices to the original one using common prefixes.
+The maximal potential mismatch is $\prec N^{-.35}$ and the profile
+difference is $\prec N^{-.35}y_0^{-2}$. Products cost at most another
+$2/y_0$. Gaussian tails give the same comparison in expectation.
+It suffices to prove concentration for the original law, where trace
+centering follows by translation. Restriction to a ball of radius
+$N^{15\theta}$ changes a diagonal resolvent by less than any inverse
+power by exponential conjugation at $y_0$. The sum of squared bounded
+differences is $O(N^{-1+30d\theta+52\theta})$ since one input can
+change $O(N^{15d\theta})$ terms of size $O(N^{26\theta})$ before
+normalizing. The bounded differences inequality proves the estimate.
+
+Finally take the unmodified site law and couple centered tori to the
+infinite lattice by identical potentials in their fundamental cubes.
+The resolvent identity across the boundary and exponential conjugation
+cost $O(L^{d-1}y^{-2}e^{-cyL})$ at any pair of fixed sites, for $y\le1$.
+For sides $2^j$ the interval between consecutive values of $y_0$
+lies inside the profile range at the smaller side. By the proved
+entry estimate on a cover of the energy interval, the oscillation
+of an infinite-volume entry over those heights, uniformly in
+energy, is $O((2^{jd})^{-c})$ in $L^2(\mathbb P)$, using $1/y$ on
+the exceptional event. Summation gives a continuous boundary value
+with square-integrable supremum and power convergence at $y_0$ also
+for intermediate sides. Indeed the sum of the suprema of the
+successive oscillations is finite almost surely by summability in
+$L^1$. Use countably many site pairs and an enlargement of $I$.
+Poisson inversion against continuous tests gives the asserted
+densities for every site pair. The diagonal measures give zero
+mass to each Lebesgue null subset of $I$ simultaneously. Its
+spectral projection therefore vanishes on a basis. Taking expectations
+identifies the expected diagonal
+imaginary part divided by $\pi$ with the density $\rho_\lambda$
+by testing against continuous compactly supported functions.
+Consequently $m_N=\pi\rho_\lambda(E)+O(N^{-c})$ and $b_N,|d_N|$
+are bounded, since $m_N$ is bounded below by the positive imaginary
+parts on at least half the sites. This proves the trace assertion.
+In particular $c_N\ge1$ and $\Im d_N=c_Nm_N$.
+\end{proof}
+
+\section{Two-point mixing and the relative overlap bound}\label{sec:twopointflow}
+
+In this section all sites have Gaussian suffixes of variance $v-s$.
+The conclusions are uniform for deterministic $s\in[0,N^{-.9}]$.
+We keep the coefficients in \eqref{eq:profilescalars} fixed.
+The argument uses the last Brownian segment of the preceding proof,
+together with the estimates of \cite[Sections 9 and 10.2]{YY}.
+We give details of the dependence on the length of this segment, the
+conditional law, and the reduced variance available for scalar averaging.
+
+\subsection{Mixing on the full set of sites}
+Use the continuation at $E$, with $h=N^{-1+a}$ as above. Write
+$P_A$ for the coordinate projection onto $A$ on the full space and put
+\[
+ F_{ij}=t|G_{ij}|^2,\quad K_{ij}=tG_{ij}^2,\quad
+ p_*=q|_A,\quad l=p_*^\top p_*,\quad
+ \Pi=p_*p_*^\top/l,\quad Q=qq^\top/l .
+\]
+Here $l\asymp N$ by \eqref{eq:entrylift} and the active lower bound.
+On $h\le t\le N^{-1+.02}$ we have, with overwhelming probability,
+\begin{equation}\label{eq:fullmixing}
+ \|F-Q\|+\|K\|\le N^{-c}
+\end{equation}
+for some $c>0$. We spell out why the proof of
+\cite[Proposition 9.1]{YY} applies. Write $\tau=\log((v-s+h)/t)$.
+On each interval with frozen $r$, the spent variance is $t\,d\tau$.
+The independent noises on $A$ are Brownian in spent variance,
+conditionally on the history at the start of this continuation.
+In logarithmic time let $d\beta_x$ be their increments divided by
+$\sqrt t$. With $U=\sqrt t\,G$, $D_x=\operatorname{diag}(U_{\cdot x})$
+and $Z_1=tG\operatorname{diag}_A(\operatorname{diag}G_0-r)G$,
+the inverse rule and It\^o's formula give
+\[
+ dG=Z_1\,d\tau-\sqrt t\sum_{x\in A}G_{\cdot x}G_{x\cdot}\,d\beta_x.
+\]
+In either square $B=F,K$ the drift is $-B+B P_A B$ plus an error
+of operator norm at most $N^{o(1)}\|\operatorname{diag}G_0-r\|_\infty$,
+by Cauchy--Schwarz on rows in \eqref{eq:rowlift}. The coefficients
+of $d\beta_x$ are
+\[
+ Z_{K,x}=-2D_x U D_x,\qquad
+ Z_{F,x}=-2\Re(D_x\overline U D_x).
+\]
+Here $\Re$ is entrywise. Indeed the linear variation of
+$|G_{ij}|^2$ is $2\Re(\overline{G_{ij}}\,dG_{ij})$.
+Reset jumps cost at most $N^{o(1)}\|\Delta r\|_\infty$.
+
+For the quadratic variations, the first identity in the derivation
+of \eqref{eq:rectlift} and Ward give, for all $f$,
+\begin{equation}\label{eq:fullliftward}
+ t\|Gf\|^2\le N^{o(1)}(f^*\Im G f+t\|f\|^2).
+\end{equation}
+Indeed the active part is controlled by
+$\Im G=tG^*\operatorname{diag}_A(\Im r)G$. Complex symmetry gives
+the same estimate for $G^*$. The weighted Schur test with weights
+$|U_{ij}|$ on their support and \eqref{eq:rowlift} give
+\[
+ \|D_i U\|^2\le N^{o(1)}
+ \left(t^{-1/2}\max_j\sum_k |U_{jk}|\,|U_{ik}|^2
+                +t\|D_i\|^2\right)
+ \le N^{o(1)}t^{\delta'/2}.
+\]
+For $V=U$ or $\overline U$, the $i$-th coordinate of $D_x V D_x z$
+is $U_{ix}\sum_j V_{ij}U_{jx}z_j$. By symmetry the vector of these
+coordinates over all $x$ is $D_i U (V_{ij}z_j)_j$. Hence
+\[
+ \sum_{x\in A}\|D_x V D_x z\|^2
+ \le \max_i\|D_i U\|^2
+      \max_j\sum_i |V_{ij}|^2\,\|z\|^2
+ \le N^{o(1)}t^{\delta'/2}\|z\|^2 .
+\]
+The same bound holds for the entrywise conjugates by conjugating
+the input. These matrices are complex symmetric, so this also
+controls their adjoints. Averaging with the conjugate for $F$ and
+using convexity gives the same order for both matrix bracket rates.
+Stop at adapted failures of the row, lag, lift and bracket bounds,
+allowing a deterministic small power $N^\xi$ in place of subpower
+losses. As $t\le v-s+h=O(N^{-.70})$, the integrated bracket bound is
+$O(N^{\xi-.70\delta'/2})$. For small enough $\xi$,
+\cite[Lemma 4.5]{YY} bounds both cumulative martingales by a power
+error with overwhelming probability. The stopped estimates hold
+without stopping on the good events already proved. The integrated
+errors and the sum of the reset costs are power small by
+\cite[(8.6)--(8.7)]{YY}. No terminal-time profile is put into a
+stochastic integral.
+
+At any reset near or below $N^{-.75}$ the active block $F_0$ has
+Perron eigenvector $p=\Im r$, with eigenvalue one, and all other
+eigenvalues are at most $C(t^{\kappa'}+t L^2)=o(1)$. Indeed, for
+$u\perp p$ the inverse quadratic form on the charge
+$\operatorname{diag}(p)u$ equals that of $(I-F_0)^\dagger$ on $u$.
+Use the sharp upper bound of \cite[(8.3)]{YY} with primed exponents.
+All eigenvalues have modulus at most one by Ward. On a reset interval
+of logarithmic length $b$ the unperturbed active equation has map
+\[
+ X\longmapsto e^{-b}X(I-(1-e^{-b})X)^{-1}.
+\]
+The actual map differs by a power error by the integral equation and
+Gronwall on each bounded interval, since the active norms are bounded.
+The map contracts all nonleading eigenvalues in modulus by a uniform
+factor below one, including negative eigenvalues, and contracts the
+signed block $K_0$ since $\|K_0\|\le1/2$ at resets. The lengths are
+bounded below, so by eigenvalue perturbation and iteration over
+order $\log N$ intervals the active errors
+$\|F_0-\Pi\|+\|K_0\|$ are power small by $t=N^{-.81}$ and persist.
+Here \eqref{eq:entrylift} and the profile estimate replace the
+normalized instantaneous Perron vector by $p_*/\sqrt l$. There is a
+reset within a bounded logarithmic distance of $N^{-.75}$ because
+$v-s\asymp N^{-.70}$.
+
+For $F_{\cdot A}(I-\Pi)$ and $K_{\cdot A}$ the drift now equals
+minus the respective matrix up to power errors, since both full
+norms are $\le N^{o(1)}$ by the row bounds.
+Variation of constants damps the initial data by $N^{-.06}$ at
+$t=N^{-.87}$. The noise term costs at most twice the supremum of
+the cumulative increments by integration by parts, with $I-\Pi$
+applied afterwards. The parallel part is fixed by
+$F_{\cdot A}p=\Im\operatorname{diag}G$ and
+$\|F_{\cdot A}p_*-q\|_2\le\sqrt N\,N^{-c}$.
+Thus $F_{\cdot A}=q p_*^\top/l+O_\mathrm{op}(N^{-c})$ and
+$K_{\cdot A}=O_\mathrm{op}(N^{-c})$. By symmetry the two quadratic
+drifts are now $Q$ and zero up to power errors. Integrating once
+more up to $N^{-.98}$ and beyond proves \eqref{eq:fullmixing}.
+
+\subsection{Compressing the diagonal drift}
+
+At the endpoint put $S=\Im G,\ S_h=\Im R(E+ih)$ and
+$P_h=1_{[E-h,E+h]}(H)$. By the resolvent identity,
+$\|R(E+ih)f\|\le C\|Gf\|$. Thus by \eqref{eq:fullliftward},
+\begin{equation}\label{eq:physicalcomparison}
+ P_h\le 2hS_h\le N^{o(1)}h(S+h I),\qquad
+ 2h\operatorname{Tr}(S D_b S D_b)=b^\top(F-\Re K)b
+\end{equation}
+for $D_b=\operatorname{diag}b$ real. The identity follows from
+$2(\Im z)^2=|z|^2-\Re(z^2)$. For $D=\operatorname{diag}(g-d_N\mathbf{1})$,
+\eqref{eq:profileconcentration} gives power-small $\langle bq\rangle$
+for its real and imaginary parts. Apply the positive comparison twice
+in the trace, since $D_b S' D_b\ge0$ when $S'\ge0$.
+Equation~\eqref{eq:fullmixing} controls the main term by
+$(b^\top q)^2/l+N^{-c}\|b\|_2^2$.
+The extra terms inside this bound are
+$O(h^2\operatorname{Tr}(S D_b^2)+h^3\operatorname{Tr}D_b^2)$.
+Using $\operatorname{Tr}S\le N^{1+o(1)}$ and the deterministic
+polynomial bound on $D$ on exceptional events gives
+\[
+ \mathbb E\|P_h D P_h\|_{\mathrm{HS}}^2\le h N^{1-c}.
+\]
+
+The scalar shift here is smaller than in \cite[Section 9.3]{YY}.
+Condition on all prefixes and the centered Gaussian vector.
+The remaining common scalar $\zeta$ is independent of these data
+with variance $(v-s)/N\asymp N^{-1.70}$. Let $N^{-1}\le w\le h/2$.
+For $0\le b\le h/2$ replace $\zeta$ by
+$\zeta'=\zeta-b\operatorname{sgn}\zeta$. The density ratio at
+$\zeta,\zeta'$ is at most $\exp(b^2N/(2(v-s)))\le2$ since $a<.005$.
+The narrow-window indices at $\zeta$ belong to the $h$-window at
+$\zeta'$, and $D$ changes by at most $b/y_0^2$. The squared
+Hilbert--Schmidt cost of this change is $O(Nh^2/y_0^4)$.
+Average over $b$ and change variables to $\zeta'$ on each half-line.
+For any pair of indices in the common eigenbasis, the first
+index alone restricts $b$ to length $\le 2w$ for each sign. Thus
+\[
+ \mathbb E\|P_w D P_w\|_{\mathrm{HS}}^2
+ \le C(w/h)\mathbb E\|P_h D P_h\|_{\mathrm{HS}}^2
+       +C N h^2/y_0^4 .
+\]
+Since $N h^2/y_0^4=N^{-1+2a+52\theta}$, for some $\tau_0,c_0>0$
+Markov's inequality yields
+\begin{equation}\label{eq:shiftdrift}
+ \mathbb P\{\|P_{N^{-1+\tau_0}} D P_{N^{-1+\tau_0}}\|>N^{-c_0}\}
+ \le N^{-c_0}.
+\end{equation}
+Here one fixed $a$ suffices, followed by $\tau_0<\min(a/2,c/4)$
+and then sufficiently small $c_0$. The argument also works for any
+fixed bounded deterministic diagonal with its trace average removed.
+
+\subsection{Fourth powers and relative covariance}
+
+In any real orthonormal basis define the symmetric tensor
+\[
+ \mathcal D_{ijkl}
+ =N\sum_x\psi_i(x)\psi_j(x)\psi_k(x)\psi_l(x)
+ -c_N(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}
+                          +\delta_{il}\delta_{jk}),\qquad
+ \mathcal V(U)=\langle\mathcal D,U^{\otimes4}\mathcal D\rangle .
+\]
+The positive operator $U$ is expressed in that basis.
+For a spectral projection in the eigenbasis this is the sum of
+squared errors over the four indices in its range.
+
+\begin{proposition}\label{prop:relativecov}
+With overwhelming probability,
+$(Nh)^{-2}\mathcal V(P_h)\le N^{-c(a)}$ for some $c(a)>0$.
+The exponent may be taken uniform on compact subintervals of
+$0<a<.005$.
+\end{proposition}
+
+\begin{proof}
+We verify the input and cancellation in the fourth-power argument of
+\cite[Proposition 10.1]{YY}. Put $B_*=\|q\|_2^2/l$ and
+\[
+ I_4=t^2\sum_{ij}|G_{ij}|^4,\qquad J_4=t^2\sum_{ij}(\Im G_{ij})^4.
+\]
+Throughout $h\le t\le t_1=N^{-1+1.5a}$ the Brownian segment above
+is available. In logarithmic time the drift vector of $(I_4,J_4)$
+is $-2(I_4,J_4)+(4,3/2)B_*^2$ up to errors
+\begin{equation}\label{eq:fourthdrift}
+ O(N^{-c})(1+I_4)+N^{o(1)}(Nt)^{1/4}t^{.35\delta'}I_4^{3/4}.
+\end{equation}
+Indeed, the second-order contractions of the two fourth powers are
+\begin{align*}
+ &4\operatorname{Tr}(F^2P_A F)+2\Re\operatorname{Tr}(K^*K P_A K),\\
+ &\tfrac32\operatorname{Tr}\big((F-\Re K)
+                    (F P_A F-\Re(K P_A K))\big).
+\end{align*}
+This follows by expanding the real quadratic increment along
+$-\sqrt t G_{ix}G_{xj}$ and summing over $x\in A$.
+In these traces \eqref{eq:fullmixing} allows replacement by $Q,0$
+at cost $O(N^{-c})(1+I_4)$, using two Hilbert--Schmidt factors
+and $\operatorname{Tr}Q^2=B_*^2=O(1)$ by
+\eqref{eq:profileconcentration}. Since $Q P_A Q=Q$, the indicated
+main terms follow. The lag contribution is bounded by
+$C t^{1/2} I_4^{3/4}(\|Z_1\|_{\max}\|Z_1\|_{\mathrm{HS}})^{1/2}$.
+By \eqref{eq:rowlift} and the active lag bound the two norms
+are at most $N^{o(1)}t^{.42\delta'}$ times $1,\sqrt{N/t}$,
+respectively. The same calculation for a reset uses $t^{.35\delta'}$
+and bounds the jumps of both fourth roots by
+$N^{o(1)}(Nt)^{1/4}t^{.35\delta'}$ by the triangle inequality.
+
+The sum of the bracket rates is bounded by
+$N^{o(1)}t^2\sum_{ij}|G_{ij}|^6$. Indeed the noise coefficients
+are bounded by sums of $Ct^{5/2}|(G Y G)_{xx}|$ allowing conjugations,
+with $|Y_{ij}|\le |G_{ij}|^3$. Sum squares using the maximal
+squared column norm of $G$ and $\|Y G\|_{\mathrm{HS}}^2$.
+By \eqref{eq:entrylift} entries larger than twice the power error
+are bounded by $2|(G_*)_{ij}|$. Their sixth-power sum is at most
+$C N^{1+o(1)}s_*^{-3/2}$ by the \emph{early} fourth-row estimate,
+at $s_*\asymp N^{-\theta}$, before consuming the remaining prefix.
+Thus multiplication by $t^2$ costs at most
+$N^{-1+3a+3\theta/2+o(1)}$. The smaller entries give a power saving
+against $I_4$. The resulting bracket bound is $N^{-c}(1+I_4)$.
+
+For completeness put $u=t/h$, $X=u^{-2}I_4$, $Y=u^{-2}J_4$.
+Initially $X(t_1)\le N^{-a}N^{1+o(1)}t_1^{1+\delta'}\le N^{-.3a}$.
+The factor $u^{-2}$ cancels the linear drift, and
+$N^{o(1)}Nt\,t^{1.4\delta'}\le N^{-.16a}u$.
+Consequently the scaled drift errors are bounded by
+$C N^{-c}(u^{-2}+X)+N^{-.04a}u^{-1/4}X^{3/4}$, and the jumps of
+the scaled fourth roots by $N^{-.04a}u^{-1/4}$.
+Stop at $X\ge 4C_0+2$, adapted estimate failures or the bracket cap,
+where $C_0$ bounds $B_*^2$ on the good event.
+The scaled integrated bracket before stopping is
+$O(N^{-c})$ since $\int u^{-2}d\tau\le1/2$. Thus the stopped
+martingales are power small by \cite[Lemma 4.5]{YY}.
+All scaled errors and reset jumps, including a possible first
+crossing jump, sum to a power error over $O(\log N)$ steps and
+logarithmic time. On the good event the main $X$ drift integrates
+to at most $2C_0$ and stopping cannot occur. This comparison uses
+$B_*$ only in the pathwise drift bound. Integration for $Y$ gives
+\[
+ J_4(h)=\tfrac34 B_*^2+O(N^{-c}).
+\]
+
+For real positive semidefinite $V$ the tensor contraction expands as
+\[
+ \mathcal V(V)=N^2\sum_{ij}V_{ij}^4
+ -6 c_N N\sum_i (V^2)_{ii}^2
+ +3c_N^2(\operatorname{Tr} V^2)^2+6c_N^2\operatorname{Tr}V^4 ,
+\]
+where the entries on the right are in the site basis. The last
+two terms count the three equal and six unequal pairings.
+For $V=hS$, $2h\operatorname{diag}(S^2)=(F-\Re K)\mathbf{1}$.
+The last term after division by $(Nh)^2$ is $O(N^{o(1)}/(Nh))$
+by \eqref{eq:rowlift}. Setting $m=\langle q\rangle$ and
+$b=\langle q^2\rangle$, substitution of \eqref{eq:fullmixing}
+into the middle two terms gives
+\[
+ (Nh)^{-2}\mathcal V(h S)=
+ \tfrac34 (N/l)^2(b-c_N m^2)^2+O(N^{-c})=O(N^{-c}).
+\]
+The last equality is \eqref{eq:profileconcentration}.
+Replacing $S$ by $S+hI$ preserves the estimate. The normalized
+fourth-power sum changes by $O(N^{1+o(1)}h^3)$ and
+$2h\operatorname{diag}(S^2)$ by $O(N^{o(1)}h^2)$ entrywise.
+Positive order passes to the fourth tensor power by telescoping
+one factor at a time. Apply \eqref{eq:physicalcomparison} and
+absorb subpower losses. Each strict power margin above is uniform
+for $a$ in compact subintervals of the asserted range.
+\end{proof}
+
+\section{The microscopic law with Gaussian residuals}\label{sec:aux}
+
+The preceding Brownian continuation was conditional on a stopped
+history and used only active sites. We now discard that construction
+except for its estimates of the marginal laws. In particular, we do
+not condition on the active set. Use a fresh process
+\[
+ H_t=H_0+\diag(U_x+B_x(t)),\qquad
+ v-N^{-.9}\le t\le v ,
+\]
+where $H_0$ here denotes the deterministic hopping matrix. This has
+marginal law $H^{[v-t]}$. Brownian increments on this interval act on
+\emph{every} diagonal entry, even those that were terminal in a
+construction of a marginal. This distinction is needed both for the
+fourth-order tensor and for the scalar part of the final perturbation.
+
+\subsection{From relative to absolute covariance}
+
+\begin{lemma}\label{lem:absolute}
+There are constants $e_*,\gamma>0$, with $e_*<\tau_0$, such that
+for $h=N^{-1+e_*}$,
+\[
+ \sup_{v-N^{-.9}/2\le t\le v}
+ \E\,\mathcal V\big(P_h(E;H_t)\big)\le N^{-\gamma}.
+\]
+Here $P_h(E;H_t)$ projects onto the interval $[E-h,E+h]$ and
+$\mathcal D$ uses the same $c_N$ from \eqref{eq:profilescalars}
+at all times.
+\end{lemma}
+
+\begin{proof}
+We apply the transport estimates in the proof of
+\cite[Proposition 10.2, (10.20)--(10.44)]{YY}. We specify why the
+change in the law at the start of that argument is allowed. The
+absolute covariance estimate in that proposition concerns an entire
+shrinking interval of Brownian times. Its initial estimates cannot be
+inferred merely from agreement of the two variances.
+
+First, keep the terminal $c_N,d_N$ throughout. The concentration
+estimate \eqref{eq:profileconcentration}, the compression
+\eqref{eq:shiftdrift} and Proposition~\ref{prop:relativecov} already
+use these constants at each marginal. In the comparison of two
+Gaussian suffixes, using the same prefixes and standard normals gives
+a maximum change $\prec N^{-.9}v^{-1/2}\le N^{-.55}$, sufficient
+even with three powers of $1/y_0$. The corresponding scalar error
+need only be smaller than the fixed powers in
+\eqref{eq:shiftdrift} and Proposition~\ref{prop:relativecov}, which
+may be decreased. In particular let $d_+=d_N,\ d_-=\overline{d_N}$
+and put
+\[
+ D_t(z)=\diag\big((H_t-z)^{-1}_{xx}-d_{\operatorname{sgn}\Im z}\big).
+\]
+For $|{\Re z}-E|\le\Delta/2$ and
+$N^{-1+\epsilon}\le|\Im z|\le N^{-12\theta}$,
+Proposition~\ref{prop:profile} gives $\|D_t(z)\|\prec1$.
+On compressing to $P_{x_0}$ with $x_0=N^{-1+\tau_0}$,
+\eqref{eq:shiftdrift} bounds the norm by $N^{-c_1}$ except with
+probability $O(N^{-c_0})$. The gain $c_1>0$ may depend on
+$\epsilon>0$ but $c_0$ need not. This gives precisely the input
+(10.19) of \cite{YY}. Near the end of the argument choose
+$\epsilon<e_*$ so the contours are included. Both $|d_N|$ and
+$c_N$ are bounded, and $\Im d_N$ is bounded below.
+
+Second, the evolution used after (10.19) is the same. For a moving
+pole $z_t=z+(t_*-t)d_{\operatorname{sgn}\Im z}$, It\^o's formula for
+$R=(H_t-z_t)^{-1}$ reads
+\[
+ dR=R D_t(z_t)R\,dt-\sum_x R e_xe_x^\top R\,dB_x(t).
+\]
+In particular the quadratic term in a product of two entries uses
+the full sum over $x$. Its four eigenvector factors sum to
+$(\mathcal D+c_N\mathcal W)/N$ with $\mathcal W$ the sum of the
+three delta pairings. This proves the identity required in
+\cite[(10.29)--(10.31), (10.38)--(10.39)]{YY}. The tensor is
+deterministic in the site basis. All stochastic integrals in that
+identity have zero mean by the deterministic polynomial bounds on
+resolvents on the contours. No distribution of the starting matrix
+enters the identity.
+
+For clarity we trace the remaining estimates and the available time.
+Use $0<e_0<\min(.001,\tau_0/10,c_0/100)$ and
+$U_t(x)=\sqrt{\mathcal V(P_x(E;H_t))}/(Nx)$.
+Proposition~\ref{prop:relativecov} gives
+$\E U_t(x)^2\le N^{-\kappa_0}$ for exponents
+$\log_N(Nx)\in[e_0/2,e_0]$ with some $0<\kappa_0<e_0/8$.
+Indeed $\mathcal V(I)\le C N^3$ deterministically. Fix
+$0<e_*<\kappa_0/8$.
+On $[e_*,e_0]$ the same proposition gives a common gain $N^{-\beta}$
+for $U_t$, using a dyadic grid and monotonicity of $\mathcal V$.
+These are (10.24) and its initial expectation bound.
+For a shell of radius $x\ge N^{-1+e_*}$ centered at $E$, the rank
+and maximal diagonal of its projection are at most $N^{o(1)}Nx$
+and $N^{o(1)}x$ with overwhelming probability. Use
+Proposition~\ref{prop:profile} on a polynomial grid at a smaller
+height and cover the shell, using the trivial bounds at radii above a
+fixed constant. Also $\|H_t\|\le N$ with overwhelming probability.
+These give the shell hypotheses on pages 59--61 of \cite{YY}.
+The bounds concern each deterministic $t$ uniformly, as required
+inside the time integrals.
+
+In (10.25) of that paper end the intervals at $v$ in place of the
+total Gaussian variance of the original model. Subdivide
+$[e_*,e_0/2]$ into $J'$ equal blocks of width less than $\beta/4$.
+Each transport needs at most $N^{-1+e_0/2}$ of earlier time,
+less than $N^{-.9}/(2J')$ for large $N$. Thus all poles, times and
+initial estimates in (10.26)--(10.31) are available. The shell
+contractions (10.33)--(10.42) are inequalities for the two tensor
+copies, the compression and the shell bounds just checked. In
+particular the small-shell gain uses the ratio of radii within one
+block and the factor $N^{-\beta}$, while the large-shell estimate
+uses the preceding expectation bound. No Gaussian integration in
+the prefix variables is involved. Applying (10.43) and its absorption
+step, the bound on $\E U_t^2$ extends down one block with exponent
+loss $\kappa_0/(2J'+2)$, on deleting $N^{-.9}/(2J')$ of time at
+the left end. Hence at $h$ on the final half interval
+$\E U_t(h)^2\le N^{-\kappa_0/2}$. Multiplication by $(Nh)^2$
+proves the claim as in (10.44).
+\end{proof}
+
+\subsection{Reduction to a deformed GOE}
+
+We give the comparison details since the density used for unfolding
+is that of the original model. Fix $h$ as in Lemma~\ref{lem:absolute}.
+Choose $\delta_1>0$ sufficiently small below, put $t=N^{-1+\delta_1}$
+and take the background $A=H_{v-t}$. Write
+\[
+ H_v=A+\Xi,\qquad \Xi=\sqrt t\,\diag(\gamma_x),\qquad
+ P=P_h(E;A),\quad Q=I-P,\quad n=\rank P
+\]
+with independent standard normals $\gamma_x$ independent of $A$.
+The following estimates implement \cite[Sections 11.1--11.3]{YY}.
+
+First, let $R_Q=Q(A_Q-E)^{-1}Q$ with the inverse taken on the
+orthogonal complement of $P$. For some $\beta_2>0$,
+\begin{equation}\label{eq:driftout}
+ \|P\diag((R_Q)_{xx})P-(\Re d_N)P\|\le N^{-\beta_2}
+\end{equation}
+with probability tending to one. Indeed the difference of the
+diagonal of $R_Q$ and the real part of the diagonal resolvent at
+$E+ih$ is the integral in the site spectral measure, centered at $E$,
+of
+\[
+ k_h(u)=\one_{\{|u|>h\}}/u-u/(u^2+h^2)
+\]
+with the first term zero at zero. Its variation is $O(1/h)$, its
+$L^1$ norm is bounded, and its tail is $O(h^2/|u|^3)$. Convolve the
+measure with the Poisson kernel at $a_1=N^{-1+e_*/2}$. A translation
+by $y$ of small fixed absolute size in this convolution costs
+$O(N^{o(1)}(|y|+a_1)/h+h^2)$ by integrating the variation against
+local masses on intervals of radius $|y|$. These masses are
+$O(N^{o(1)}(|y|+a_1))$ by the diagonal bound at $a_1$ on a grid.
+Larger translations cost $O(1/h)$ and have probability $O(a_1)$.
+The error is therefore $O(N^{o(1)}a_1\log N/h+h^2)$. On the
+central interval $[-\Delta/2,\Delta/2]$ the smoothed density
+is $q_x/\pi+O(N^{-c})$ with overwhelming probability by
+Proposition~\ref{prop:profile}. The constant integrates to zero
+by oddness and the exterior costs $O(h^2/\Delta^3)$.
+Use the same proposition at $h$ and apply \eqref{eq:shiftdrift}
+to obtain \eqref{eq:driftout}. Here $a<e_*/20$ in the local law
+can be fixed before choosing $\delta_1$.
+
+Put $y_1=N^{-1+e_*/8}$, $Y=|A-E|+y_1 I$,
+$W_P=P Y^{-1/2}$, $W_Q=Q|A_Q-E|^{-1/2}Q$, $W=W_P+W_Q$.
+Dyadic summation of the local spectral mass bounds gives
+$\max_x\|W e_x\|^2\prec1$ and $\Tr W_Q^4\prec N/h$.
+Conditionally on $A$, the Gaussian series bound
+\cite[Lemma 4.5]{YY} gives
+\[
+ \|W\Xi W\|\prec\sqrt{t/y_1},\qquad
+ \|W_Q\Xi W_Q\|\prec\sqrt{t/h}.
+\]
+For the first bound the variance matrix is dominated by
+$t\max_x\|W e_x\|^2 W^2$, and similarly for the second.
+For $|u-E|\le C/N$ define
+$\Sigma(u)=P\Xi Q(Q(A+\Xi-u)Q)^{-1} Q\Xi P$
+with inverse on $\operatorname{ran}Q$, and $\Sigma_0=P\Xi R_Q\Xi P$.
+In the exterior weights the matrix to invert is the sign of $A_Q-E$
+plus an error of norm $O_\prec(\sqrt{t/h}+1/(Nh))$. Its inertia
+is therefore unchanged and
+\[
+ \sup_{|u-E|\le C/N}\|W_P(\Sigma(u)-\Sigma_0)W_P\|
+     \prec (t/y_1)\sqrt{t/h}.
+\]
+The conditional mean of $\Sigma_0$ equals $tP\diag((R_Q)_{xx})P$.
+The two cross pairings in the conditional second moment give
+\[
+ \E\big[\|W_P(\Sigma_0-\E[\Sigma_0\mid A])W_P\|_\mathrm{HS}^2\mid A\big]
+ \le 2t^2\max_x\|W e_x\|^4\Tr W_Q^4 .
+\]
+Thus the norm on the left before squaring is at most
+$N^\epsilon t\sqrt{N/h}$ with probability tending to one for any
+fixed $\epsilon>0$.
+
+Consider the effective matrix $A_P+P\Xi P-t(\Re d_N)P$. As in
+\cite[(11.13)--(11.16)]{YY}, its ordered levels and those of $H_v$
+match to $o(N^{-1})$ in every fixed window $|u-E|\le C/N$, with
+a shift of the index by the number of levels of $A_Q$ below $E$.
+Here is the perturbation argument. Interpolate linearly from the
+effective matrix to $A_P+P\Xi P-\Sigma(u)$ at each $u$.
+Throughout the interpolation the perturbation of $A_P$ sandwiched
+by $W_P$ is $o(1)$. Testing an eigenvector $f$ at eigenvalue $u'$
+against $\operatorname{sgn}(A_P-E)f$ shows
+$\langle f,Yf\rangle\le2(y_1+|u'-E|)$ for unit $f$.
+Thus each ordered eigenvalue within $y_1$ of $E$ has speed at most
+\[
+ tN^{-\beta_2}
+ +C N^\epsilon y_1\big(t\sqrt{N/h}+(t/y_1)\sqrt{t/h}\big)
+ =o(N^{-1})
+\]
+if $\delta_1<\min(\beta_2/2,e_*/16)$ and $\epsilon$ is small.
+The estimate applies almost everywhere by the variational formula
+on the eigenspace, and ordered eigenvalues are Lipschitz. Any branch
+passing through $u$ stays in this larger window. Schur inertia thus
+bounds the shifted count below $u$ by the two effective counts at
+$u\pm o(N^{-1})$, uniformly. Using a slightly enlarged fixed
+window gives the stated matching in both directions.
+
+Fix a measurable eigenbasis of $A$ on $P$. Conditional on $A$ and the
+prefix histories, $\Xi$ retains its Gaussian law and the conditional
+covariance of $\sqrt{N/t}\,P\Xi P$ in this eigenbasis is
+$\mathcal D+c_N\mathcal W$ restricted to that window.
+By Lemma~\ref{lem:absolute}, the Hilbert--Schmidt norm of the error
+on symmetric matrices tends to zero in probability. Indeed its
+square is at most $\mathcal V(P)$. The comparison covariance acts
+by $B\mapsto c_N(2B+\Tr(B)I_n)$, with least eigenvalue at least two.
+Whitening by this covariance and diagonalizing shows that the
+conditional Gaussian laws approach one another in total variation:
+on relative eigenvalues $1+u_i$ with $|u_i|\le1/2$ the product
+of their one-dimensional Hellinger affinities is at least
+$\exp(-C\sum_i u_i^2)$. We may therefore couple so that with
+probability tending to one the effective matrix is
+\begin{equation}\label{eq:block}
+ A_P-t(\Re d_N)P+\sqrt{c_N t/N}(\sqrt n\,O_n+Z_0 I_n).
+\end{equation}
+Given $A$, $O_n$ is a GOE with off-diagonal variance $1/n$ and
+diagonal variance $2/n$, independent of $Z_0\sim\mathcal N(0,1)$.
+This describes the auxiliary variables before conditioning on
+coupling success.
+
+\subsection{Unfolding and the Gaussian bulk limit}
+
+Condition only on $A$ and $Z_0$ in \eqref{eq:block}. In the eigenbasis of
+$A_P$, on dividing by $h$ and centering at $E$, the matrix becomes
+$D+\sqrt T\,O_n-u_0 I$ with
+\[
+ D_i=(\lambda_i(A_P)-E)/h,\qquad T=c_Ntn/(Nh^2),\qquad
+ u_0=(t\Re d_N-\sqrt{c_Nt/N}\,Z_0)/h .
+\]
+We verify the hypotheses of \cite[Definition 2.1 and Theorem 2.2]{LSY}
+as in \cite[Section 11.4]{YY}. Choose $a<\delta_1/8$ now in
+Proposition~\ref{prop:profile}. For centers within $h/2$ of $E$ and
+radii $N^{-1+\delta_1/3}\le x\le h$, the background count is comparable
+to $Nx$ with overwhelming probability. In fact the normalized imaginary
+trace at $y=N^{-1+2a}$ is bounded uniformly on a fixed bulk neighborhood
+by a polynomial grid and the resolvent derivative bound $y^{-2}$.
+This bounds all counts on intervals of radius at least $y$ there by a
+constant times $N$ times the radius. To bound a count from below, use
+the normalized imaginary trace at height $x/K$ at its center. It is
+bounded below by a positive constant by Proposition~\ref{prop:profile}.
+The contribution outside the interval is $O(1/K+x)$ by the upper
+count summed on dyadic annuli. Take a sufficiently large fixed $K$.
+The same argument allows constant factors at the lower radius.
+In particular $n\asymp Nh$.
+
+Set $\alpha=\delta_1/e_*<1/16$, $g_0=n^{-1+\alpha/3}$ and
+$G_0=n^{-1/8}$. The empirical Poisson average of the $D_i$ is between
+fixed positive constants for real part in $[-G_0,G_0]$ and height
+in $[g_0,10]$, by the count estimates for heights at most $1/2$
+and bounded support for larger heights. We have
+\[
+ T\asymp n^{-1+\alpha},\quad |u_0|\le n^{-1+\alpha+o(1)},\quad
+ g_0 n^{\alpha/5}\ll T\ll (G_0/2)^2 n^{-\alpha/5}.
+\]
+Here and below we restrict to $|Z_0|\le\log N$. The translated
+deformation $D-u_0I$ is therefore regular on the half interval.
+The conditional GOE input is still independent of the conditioning
+variables. Apply \cite[Theorem 2.2]{LSY} at the origin.
+
+We check explicitly the unfolding factor from this theorem. The
+free convolution transform at the origin is the boundary value
+of $m=n^{-1}\sum_i(D_i-u_0-i b-Tm)^{-1}$ as $b\downarrow0$.
+At $0<b\le T$, put $w=u_0+i b+Tm$. The imaginary part equation gives
+$n^{-1}\sum_i|D_i-w|^{-2}\le 1/T$, whence $|Tm|\le\sqrt T$.
+Thus $|\Re w|\le G_0$. If $\Im w<g_0$, the Poisson lower bound at
+$g_0$ contradicts this squared bound. The Poisson estimates now give
+$\Im m\asymp1$, $\Im w\asymp T$ and dyadic summation gives
+$|m|\le C\log N$. These estimates persist at the boundary. Indeed,
+two different limit points $m_1,m_2$ would give
+$1=(T/n)\sum_i(D_i-u_0-Tm_1)^{-1}(D_i-u_0-Tm_2)^{-1}$.
+Both factors have mean square modulus $1/T$, so the first must
+equal the conjugate of the second, impossible in the upper half-plane.
+
+With $\rho_\mathrm{fc}=\Im m/\pi$ at the boundary, $E+hw$ has imaginary
+part comparable to $t$ and real displacement $O(t\log N)$. Omitting
+the background levels outside the interval of radius $h$ costs
+$O(t/h)$ in normalized imaginary trace by the upper counts. Consequently
+\[
+ \frac{n\rho_\mathrm{fc}}{Nh}
+ =\frac{1}{\pi N}\Im\Tr(A-E-hw)^{-1}+O(t/h)
+ =\rho_\lambda(E)+o(1).
+\]
+The final equality is the trace bound for the auxiliary marginal,
+which already uses the density of the original model.
+
+\begin{lemma}\label{lem:aux}
+The local process of $H^{[0]}$ with the scaling of
+Theorem~\ref{thm:main} converges to $\mathcal S_1$.
+\end{lemma}
+
+\begin{proof}
+The fixed-energy theorem just applied compares smooth compactly
+supported tests of every fixed number $k$ of levels to those for a
+GOE of size $n$. For ordered distinct sums the normalized marginal
+convention in \cite[(2.7)--(2.9)]{LSY} introduces the factor
+$n(n-1)\cdots(n-k+1)/n^k$ on both sides. The error tends to zero
+uniformly for the regular backgrounds above, by the fixed power
+slack and uniform constants. For the GOE itself the process at zero
+with scaling $n/\pi$ converges by \cite[Theorem 1]{VV}. The moment
+bound of \cite[Theorem 2]{APSSS} for the undeformed GOE gives
+$\E (M_J)_k\le(C|J|)^k$ for counts in any rescaled bounded interval
+$J$, where $(m)_k=m(m-1)\cdots(m-k+1)$. Hence its factorial moments
+converge on compactly supported continuous tests by uniform
+integrability, and the same bound holds for the limiting process.
+It determines the law, for instance by the absolutely convergent
+factorial expansion of the Laplace functional.
+
+In particular the conditional block processes in the free convolution
+normalization converge in law on the regular events. To see the
+passage from smooth tests, bound local moments at every fixed order by
+a smooth nonnegative majorant on a slightly larger interval in each
+variable. This gives tightness, uniform integrability and extension
+by approximation. Factorial sums on continuous compact tests are
+continuous on locally finite point measures, by inclusion-exclusion
+from ordinary products. Every subsequential law thus has the same
+factorial moments as $\mathcal S_1$ and is determined by them.
+This also works along any sequence of regular conditioning data.
+The ratio of the two normalizations tends to one and local counts
+are tight. The matching following \eqref{eq:driftout} and the coupling
+\eqref{eq:block} move levels by $o(1)$ in microscopic units with
+probability tending to one, on every fixed compact window enlarged
+by one. Thus the same limit holds for the original auxiliary matrix.
+\end{proof}
+
+\section{Gaussian marks at the observed levels}\label{sec:marks}
+
+We continue with $A,P,Q,h,t,n,T,u_0$ as in the block reduction above.
+Let $V$ be the $N$ by $n$ orthonormal eigenbasis matrix of $A$ on $P$,
+and put
+\[
+ B=\diag(D_i-u_0),\qquad M=B+\sqrt T\,O_n,\qquad
+ v_x=\sqrt{N/n}\,V^\top e_x,\quad x\in F.
+\]
+Thus for an eigenvector $u_i$ of $M$ the desired block mark at $x$
+is $\sqrt n\,v_x^\top u_i$. We prove that the marks can be sampled
+at \emph{random} indices selected by their energy. Gaussian moments
+at deterministic indices alone would not justify this selection.
+
+\subsection{Observed directions and regularity}
+Condition on the background, prefixes and scalar $Z_0$ as before.
+All estimates of the regular data can be imposed on sets of probability
+tending to one. We can use deterministic subpower losses there, by
+diagonalization. In particular
+\[
+ \max_{x\in F,k}|v_x(k)|\le n^{-1/2+o(1)}
+\]
+by Proposition~\ref{prop:profile}, since $n\asymp N^{e_*}$.
+Any fixed finite family of bounded linear combinations satisfies
+the same bound. For the moment theorem below we may also use these
+vectors without a lower bound on their norms. Indeed express each as
+the difference of its translate by a flat vector and that flat vector,
+of norm $2(1+\max_x\|v_x\|)$ times a sufficiently large fixed constant.
+For our tests we only need individual directions and their pairwise sums. The two norms are at least one and at most $n^{o(1)}$.
+After normalization each direction still satisfies the entry bound.
+
+Take $r=n^{-1/8}/2$, $\eta_*=n^{-1+\alpha/3}$, $E_0=0$ in
+\cite[Assumptions 2.1--2.2]{MY}, with dimension $n$. The regularity
+of $B$ was checked for the level comparison. The directional
+hypothesis follows by bounding each product of two coordinates by
+$n^{-1+o(1)}$ times the trace of the positive imaginary resolvent
+when summing. Also $\eta_*n^{c}<T<rn^{-c}$ for some fixed $c>0$.
+Write $m_\mathrm{fc}$ for the free convolution transform at time $T$,
+$\gamma_i$ for its classical quantiles of mass $(i-1/2)/n$, and
+\[
+ C_i=\frac{\Im (B-\gamma_i-Tm_\mathrm{fc}(\gamma_i))^{-1}}
+                {\Im m_\mathrm{fc}(\gamma_i)} .
+\]
+Boundary values are from above. For indices with $|\gamma_i|\le r/2$
+we use \cite[Convention 2.3, Theorem 2.5]{MY} for moments of orders
+two and four only. In these moments the projections of $\sqrt n\,u_i$
+can be replaced, at additive error $O(n^{-c_2})$ for some $c_2>0$,
+by those of independent centered Gaussian vectors of covariance $C_i$,
+using the same Gaussian vector at repeated indices. Multilinearity
+absorbs the subpower losses from the normalization above. All
+estimates are uniform along regular data sequences. We will use no
+assertion about moments conditioned on the observed levels.
+
+Let $\zeta_i$ denote the eigenvalues of $M$ and choose a small fixed
+$b>0$. By \cite[Propositions 3.1 and 3.4]{MY}, with overwhelming
+probability all indices with $|\zeta_i|\le C/n$ lie in
+\[
+ \mathcal J=\{i:|\gamma_i|\le n^{-1+b}\},\qquad
+ |\mathcal J|=O(n^b).
+\]
+Indeed the density is bounded above and below about zero and the
+two bracketing quantiles have rigidity error at most $n^{-1+b/2}$.
+Equivalently one can use the observed-index version in
+\cite[Assumption 1.3, Proposition 2.2 and Theorem 2.3]{BHY}
+directly on $|\zeta_i|\le C/n$. Its scale parameter $\psi$ can be
+taken as $n^{c'}$ with $0<c'<\min(b/4,\alpha/32)$, by the
+power margins above. For the classical-index form see also
+\cite[Theorem 3.5 and Lemma 7.20, (7.152)]{LY} (whose uniform counting
+bound gives both observed-index and classical-quantile rigidity), with
+initial matrix $B/\sqrt{1-T}$
+at Ornstein--Uhlenbeck time $-\log(1-T)$. Shifting the quantile
+convention by half a mesh costs $O(1/n)$ here.
+Write $w_i=u_0+\gamma_i+Tm_\mathrm{fc}(\gamma_i)$. Uniformly there,
+$\Im w_i\asymp T$ and $|\Re w_i|=O(T\log n)$ if $b<\alpha/2$.
+For $x,z\in F$ we have
+\begin{align}
+ v_x^\top C_i v_z
+ &=\frac{Nh}{n\Im m_\mathrm{fc}(\gamma_i)}
+ \left(\Im R^A_{xz}(E+h w_i)+O(N^{o(1)}t/h)\right) \notag\\
+ &=\frac{\Im R^A_{xz}(E+i y_0)}{\pi\rho}+o(1),
+ \label{eq:markcov}
+\end{align}
+where $R^A$ denotes the resolvent of $A$. For the first line use
+the spectral theorem on $P$ and bound the omitted imaginary part
+on $Q$ by summing the diagonal spectral masses in dyadic shells
+from $h$ upwards and applying Cauchy--Schwarz. In the second line
+use the same computation with the normalized trace to identify
+the denominator to power accuracy, and apply the entrywise local
+law. The hypotheses on heights hold because $hT\asymp t$ and
+$a<\delta_1/8$. The last covariance converges in probability to
+$D_{xz}(E)/\rho$: couple with the original environment through
+the prefixes and use the comparison at height $y_0$ and the
+infinite-volume convergence in Proposition~\ref{prop:profile}.
+
+\subsection{Random signs and a uniform conditional central limit argument}
+We first need a weak bound on the largest entry of $u_i$ in the
+basis of $B$, where individual coordinate vectors need not satisfy
+the directional hypothesis. With $\eta=n^{-1+\alpha/4}$,
+\cite[Propositions 3.1, 3.4 and 3.5]{MY} give
+\begin{equation}\label{eq:smallcoeff}
+ \max_{i\in\mathcal J,k}|u_i(k)|^2\le C\eta/T
+ \le C n^{-3\alpha/4}
+\end{equation}
+with overwhelming probability. Indeed Proposition 3.5 holds for
+any deterministic unit vector under Assumption 2.1. In the original
+form \cite[Theorem 2.1 and (1.9)]{BHY} the lower height
+$\psi^4/n$ is less than $\eta$ and $\psi^2/\sqrt{n\eta}=o(1)$. Apply it to
+each coordinate vector at $\zeta_i+i\eta$ using its uniform
+spectral domain. The comparison imaginary part is at most $C/T$
+by the lower bound on $\Im m_\mathrm{fc}$, and the multiplicative
+error $n^{\alpha/16}/\sqrt{n\eta}$ tends to zero. Multiply by $\eta$
+and use positivity.
+
+Take independent fair signs $\epsilon_k$ on the coordinates of $B$.
+By invariance of the GOE under diagonal conjugation, replacing all
+$u_i$ by $\diag(\epsilon)u_i$ leaves the joint law with the levels
+unchanged. This uses independent column signs as well to remove any
+choice of orientation of an eigenline. For a fixed direction $v$ in
+the span under consideration put
+\[
+ X_i=\sqrt n\sum_k\epsilon_k v(k)u_i(k),\qquad
+ A_{ij}=n\sum_k v(k)^2u_i(k)u_j(k),\qquad s_i=v^\top C_i v .
+\]
+Conditionally on the original eigenvectors and eigenvalues the $X_i$
+have covariance $A_{ij}$. Expansion in signs gives
+\[
+ \E_\epsilon X_i^4=3 A_{ii}^2-2n^2\sum_k v(k)^4 u_i(k)^4,\quad
+ \E_\epsilon X_i^2X_j^2=A_{ii}A_{jj}+2A_{ij}^2
+              -2n^2\sum_k v(k)^4 u_i(k)^2u_j(k)^2 \quad(i\ne j).
+\]
+Both final sums with their prefactor are $O(n^{-\alpha/2})$
+in expectation by \eqref{eq:smallcoeff}, the entry bound on $v$,
+and the deterministic subpower bound on their exceptional sets.
+By the two moment comparisons, $\E A_{ii}=s_i+O(n^{-c_2})$
+and $\E A_{ii}^2=s_i^2+O(n^{-c_3})$ for some $c_3>0$.
+Here and below expectations after sign averaging are over the GOE
+with the background fixed. Since $s_i\le n^{o(1)}$ by regularity,
+Cauchy--Schwarz now gives $\E A_{ii}A_{jj}=s_i s_j+O(n^{-c_4})$.
+Using the mixed fourth moment comparison gives
+\[
+ \max_{i,j\in\mathcal J}\E|A_{ij}-\delta_{ij}s_i|^2
+ \le C n^{-c_5}
+\]
+for some fixed $c_5>0$. These exponents are independent of the
+small choice of $b$. Taking $2b<c_5/2$, a union bound and polarization
+using $v_x,v_z,v_x+v_z$ prove convergence in probability of all the
+conditional covariance entries to the target blocks in
+\eqref{eq:markcov}, uniformly over $\mathcal J$.
+
+For any fixed number of selected levels in the window, every summand
+of any fixed real linear combination of their marks is bounded by
+$n^{-3\alpha/8+o(1)}$ on \eqref{eq:smallcoeff}. Thus its conditional
+characteristic function, a product of cosines, differs by $o(1)$
+from the centered Gaussian one with that covariance. Indeed the sum
+of fourth powers is bounded by the largest squared coefficient times
+the sum of squares, which is at most subpolynomial. This works
+simultaneously for any selection measurable in the levels, including
+their order in the window. First restrict the number there to a
+fixed bound, then use tightness to remove the bound.
+Multiplying these conditional characteristic functions by bounded
+tests of the levels and of any finite set of prefix coordinates gives
+the asserted marked limit for the effective block. In detail, the
+covariance in the last line of \eqref{eq:markcov} is background
+measurable. The conditional block convergence of the levels established in the
+proof of Lemma~\ref{lem:aux} is to a fixed law, so bounded continuous level
+tests factor from these background variables up to $o(1)$ in mean.
+The joint background limit follows from the common-prefix coupling.
+The same reasoning on each count event uses simplicity and absence
+of fixed atoms of the limiting process. Prefix coordinates divided by
+$\lambda$ differ from the corresponding $\omega_x$ by $O(\sqrt v/\lambda)$.
+
+\subsection{Transferring eigenvectors through the complement}
+
+We check that the level comparison also transfers the marks, before
+changing any Gaussian suffixes. Work first with the actual effective
+matrix $B_P=A_P+P\Xi P-t(\Re d_N)P$ and embed its eigenvectors
+by $V$. The coupling to the deformed GOE is in total variation
+and hence also applies to this marked block. For a full eigenvector
+$\psi$ at $u$ in the fixed microscopic window, put $p=P\psi$,
+$q'=Q\psi$. The Schur equation and the bounds before \eqref{eq:block}
+give, on events of probability tending to one,
+\begin{align*}
+ (B_P-u)p &=(D_1+D_2)p,\qquad
+ \|D_1\|\le t N^{-\beta_2},\\
+ \|W_P D_2 W_P\| &\le
+ C N^\epsilon\left(t\sqrt{N/h}+(t/y_1)\sqrt{t/h}\right)=:\varepsilon_N.
+\end{align*}
+The right side is the drift difference and the remaining Schur
+error. In particular $t N^{-\beta_2}+y_1\varepsilon_N=o(N^{-1})$
+for sufficiently small fixed $\epsilon$. The same sign test used
+for the level matching gives $\|Y^{1/2}p\|\le C\sqrt{y_1}$.
+The complementary equation gives
+\[
+ \|q'\|\le C h^{-1/2}\|W_Q\Xi W_P\|\|Y^{1/2}p\|
+          \le N^{o(1)}\sqrt{t/h}=o(1).
+\]
+For a unit vector in a spectral subspace of $B_P$ within $r$ of $E$,
+the sign test applies with residual at most $r$, hence its squared
+$Y^{1/2}$ norm is at most $C(y_1+r)$. In fact the perturbation of
+$A_P$ has $Y^{-1/2}$-sandwiched norm $o(1)$ and
+$\operatorname{sgn}(A_P-E)$ commutes with $Y$. Therefore on projecting
+the right side of the Schur equation to this subspace its norm is at most
+\[
+ tN^{-\beta_2}+C\varepsilon_N\sqrt{y_1(y_1+r)} .
+\]
+For the near subspace $r=y_1$, exclude the matched level and require
+a separation at least $\tau/N$ from the others. The inverse on the
+remaining near space then gives $o(1)$ for fixed $\tau>0$.
+For dyadic shells from $y_1$ through $2h$ (including the last partial
+shell), divide the last display by a constant times $r$ and sum, giving
+$O(tN^{-\beta_2}/y_1+\varepsilon_N)=o(1)$; the weighted norm estimate
+places the spectrum of $B_P$ within distance $h+o(1)(h+y_1)\le 2h$ of $E$.
+The separation restriction loses arbitrarily little probability
+as $\tau\downarrow0$ by the simple block limit, level matching
+and an enlarged fixed window. This proves convergence of the
+matched unit vectors in norm up to sign, uniformly in the window.
+
+Norm convergence by itself does not suffice at a prescribed site.
+Use simultaneous translation invariance of the actual block and
+full matrix on the torus. Match by ordered index with the exterior
+index shift as above, orient each pair by positive inner product,
+and sum squared differences over the window, setting the sum to zero
+on matching failure, non-simple relevant spectra, orthogonal pairs
+or counts exceeding a fixed bound $K$. These conventions can all
+be imposed by translation-invariant events on the actual matrices.
+The total is bounded by $4K$ and tends to zero in probability.
+By translation invariance its expectation equals $N$ times the
+expected sum at any given site. Thus all the finitely many marks
+differ by $o_{\mathbb P}(1)$ at their stated scaling, first with
+this count cutoff and then without it. Giving each pair a common
+independent sign recovers both sign conventions. This proves (ii)
+for the Gaussian-suffix model jointly with the prefixes.
+
+\section{Removing the auxiliary Gaussian noise}\label{sec:replace}
+
+Use $\rho=\rho_\lambda(E)$ and $s_j=N\rho(E_j-E)$.
+For each comparison matrix keep both the point measure and a
+positive matrix-valued measure on the same line,
+\[
+ \mathcal X=\sum_j\delta_{s_j},\qquad
+ \mathcal Y=N\sum_j(\psi_j|_F)(\psi_j|_F)^\top\delta_{s_j}.
+\]
+They are independent of sign conventions. We compare joint characteristic
+functions of arbitrary finite collections of entries tested on real
+$f\in C_c^\infty(\R)$, multiplied by an arbitrary bounded continuous
+function of finitely many prefixes. Take its absolute value bounded
+by one. All prefixes are held fixed in each Taylor expansion, including
+the history needed for the conditional site laws.
+
+\paragraph{Smoothing.}
+Fix $\epsilon=10^{-3}$ and $\delta=\epsilon/10$. Put
+$b=N^{-\epsilon}$ and $p_b(s)=b/(\pi(s^2+b^2))$.
+For either endpoint law, replacing $f$ by $p_b*f$ in the joint tests
+costs $o_{\mathbb P}(1)$. Indeed, by Proposition~\ref{prop:profile}
+at height $N^{-1+\delta}$, in each unit interval in unfolded
+coordinates within a fixed bulk neighborhood, the count and each
+diagonal mass of $\mathcal Y$ are at most $N^{2\delta}$ with
+overwhelming probability, simultaneously by a polynomial grid.
+This follows by bounding the interval projection by twice the height
+times the imaginary resolvent there. The total variation of each
+off-diagonal entry obeys the same bounds by Cauchy--Schwarz. On a
+fixed enlargement of the support, Lipschitz continuity gives error
+$O_f(b\log(2/b))$ per unit mass and outside it the error is
+$O_f(b/(1+s^2))$. Beyond the fixed bulk neighborhood use the total
+mass bound $N$ and $|s|\gtrsim N$. This proves the claim without
+any microscopic estimate from spectral averaging.
+
+\paragraph{One replacement.}
+The smoothed tests are, for $z=E+(u+ib)/(N\rho)$,
+\[
+ \frac{1}{\pi N\rho}\int f(u)\Im\Tr R(z)\,du,\qquad
+ \frac{1}{\pi\rho}\int f(u)\Im R_{xk}(z)\,du
+\]
+for the scalar and $(x,k)$ tests respectively.
+Use any deterministic order of replacement. At the current site $l$
+write the matrix as $M_0+w e_l e_l^\top$ with the prefix included
+in $M_0$. Given all histories through the prefix stage and the other
+site values, both choices of $w$ are centered with variance $v$.
+They have third absolute moment $O(v^{3/2})$ and tails beyond
+$r_N=\sqrt v\log N$ smaller than every inverse power, also in
+each fixed moment.
+
+At the sampled matrix before replacement, uniformly on the fixed
+test supports, the necessary resolvent entries are bounded by
+$N^{3\epsilon}$ with overwhelming probability. Indeed at the same
+real part and height $y=N^{-1+\delta}$ the entry bounds are
+subpower. By the spectral theorem, Cauchy--Schwarz, and
+$\sup_{x\in\R}(x^2+y^2)/(x^2+\eta^2)=y^2/\eta^2$ for $0<\eta\le y$,
+the cost of reducing height to $\eta=b/(N\rho)$ is at most
+\[
+ (y/\eta)\sqrt{\Im R_{xx}(\Re z+iy)\Im R_{kk}(\Re z+iy)}
+\]
+for entry $(x,k)$. Changing $w$ anywhere in $[-r_N,r_N]$ then
+preserves the bound up to a factor two, by the rank-one identity
+and $2r_N N^{3\epsilon}=o(1)$. This last uniform bound is an event
+measurable before sampling $w$, and the sampled argument proves its
+overwhelming probability for that marginal. This does not condition
+the Taylor variables on a good event involving their values.
+
+For $1\le j\le3$ the $j$th derivative of $R_{xk}$ in $w$ equals
+$(-1)^j j!\,R_{xl}R_{ll}^{j-1}R_{lk}$. For the normalized trace
+replace the two outside factors by $(R^2)_{ll}/N$, of modulus at
+most $\Im R_{ll}/(N\eta)$. The $j$th derivatives of the smoothed
+tests are thus $O(N^{6j\epsilon})$, and the same holds for the
+characteristic function integrand by the product rule.
+Expand about zero through order two. The two expectations of that
+polynomial agree. The tails of the polynomial on the good event
+cost less than any inverse power and the exponential has modulus one
+on the real line. On the exceptional background use the bound two
+for the difference. Summation over sites costs
+\[
+ O(N^{1+18\epsilon}v^{3/2})+o(1)=o(1).
+\]
+The prefix test passes unchanged and the original finite environment
+coordinates differ from their prefix approximations by $o(1)$.
+
+\paragraph{Recovering vectors.}
+The preceding section therefore gives the same joint limit of
+$\omega,\mathcal X,\mathcal Y$ for the unmodified model.
+For clarity, tightness on compact intervals follows from the
+convergence of the scalar count and positive trace tests on smooth
+majorants, which control every entry in total variation.
+Approximation and the uniqueness of characteristic functions identify
+all vague subsequential limits. At a simple limiting point measure,
+ordered locations on a bounded interval with unoccupied endpoints
+converge under vague convergence. Isolate each point in an interval
+whose endpoints miss the limiting measure. Convergence of the matrix
+masses there follows entrywise by approximation using the trace
+measure, since it too is supported at the limiting points. Each
+such mass is the outer product of one vector. It determines that
+vector up to sign, continuously in the quotient by sign, including
+at zero. For example convergence of the traces gives bounded norms
+and all subsequential vector limits have the specified outer product.
+Averaging any bounded continuous test over independent column signs
+is continuous on this quotient. The limiting Gaussian marks have
+exactly this sign symmetry, even for singular covariance.
+This proves Theorem~\ref{thm:main}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{10}
+
+\bibitem{APSSS}
+M. Aizenman, R. Peled, J. Schenker, M. Shamis and S. Sodin,
+\emph{Matrix regularizing effects of Gaussian perturbations},
+\href{https://arxiv.org/abs/1509.01799}{arXiv:1509.01799}
+
+\bibitem{AGH}
+R. Arratia, S. Garibaldi and A. W. Hales,
+\emph{The van den Berg--Kesten--Reimer operator and inequality for infinite spaces},
+\href{https://arxiv.org/abs/1508.05337}{arXiv:1508.05337}
+
+\bibitem{BHY}
+P. Bourgade, J. Huang and H.-T. Yau,
+\emph{Eigenvector statistics of sparse random matrices},
+\href{https://arxiv.org/abs/1609.09022}{arXiv:1609.09022}
+
+\bibitem{Goel26}
+D. Goel,
+\emph{Wigner-Dyson Random-Matrix Laws Proven in the 3D Anderson Model with Uniform Disorder},
+preprint, version v1, 20 December 2026,
+\href{https://doi.org/10.5281/zenodo.25440290}{doi:10.5281/zenodo.25440290} ---
+latest version at \href{https://doi.org/10.5281/zenodo.25440289}{doi:10.5281/zenodo.25440289} ---
+source at \url{https://github.com/david44hello/paper_3d-anderson-uniform-disorder-wigner-dyson/tree/v1}
+
+\bibitem{LY}
+B. Landon and H.-T. Yau,
+\emph{Convergence of local statistics of Dyson Brownian motion},
+\href{https://arxiv.org/abs/1504.03605}{arXiv:1504.03605}
+
+\bibitem{LSY}
+B. Landon, P. Sosoe and H.-T. Yau,
+\emph{Fixed energy universality of Dyson Brownian motion},
+Adv. Math. \textbf{346} (2019), 1137--1332,
+\href{https://arxiv.org/abs/1609.09011}{arXiv:1609.09011}
+
+\bibitem{MY}
+J. Marcinek and H.-T. Yau,
+\emph{High dimensional normality of noisy eigenvectors},
+\href{https://arxiv.org/abs/2005.08425}{arXiv:2005.08425}
+
+\bibitem{AC}
+OpenAI,
+\emph{Absolutely continuous spectrum for weak-disorder Anderson models in dimensions at least three},
+23 September 2026,
+\url{https://github.com/openai/math/tree/main/preprints/Absolutely-Continuous-Spectrum-for-Weak-Disorder-Anderson-Models-in-Dimensions-at-Least-Three-September-23-2026}
+
+\bibitem{VV}
+B. Valk\'o and B. Vir\'ag,
+\emph{Continuum limits of random matrices and the Brownian carousel},
+\href{https://arxiv.org/abs/0712.2000}{arXiv:0712.2000}
+
+\bibitem{YY}
+F. Yang and J. Yin,
+\emph{Delocalization and bulk universality for the Gaussian Anderson model in dimensions $d\ge3$},
+research draft of 16 December 2026,
+\url{https://yangf75.github.io/3D-Anderson-delocalization.pdf}
+\end{thebibliography}
+\end{document}
