@@ -1,0 +1,51 @@
+paper_ref	lean_decl	file	status	notes
+§1, Witness	uniformStd_fractalDisorderLaw	AndersonRandomWaves/Defs/Witness.lean	PROVED	Concrete standardized Uniform[-√3, √3] witness of FractalDisorderLaw
+§1, Witness	uniformStd_hasFrostmanBound	AndersonRandomWaves/Defs/Witness.lean	PROVED	Concrete Frostman bound C_F=1, α_F=1/2 for Uniform[-√3, √3]
+§1, H^∞	ae_bdd_of_fractalDisorderLaw_inf	AndersonRandomWaves/Defs/InfiniteModel.lean	PROVED	a.s. uniform bound on |lam * ω x| under infDisorderMeasure d μ
+§1, H^∞	infHamiltonian_isSelfAdjoint	AndersonRandomWaves/Defs/InfiniteModel.lean	PROVED	Self-adjointness of bounded infinite-volume H^∞ on ℓ²(ℤᵈ)
+§1, H^∞	infHamiltonian_sub_z_isUnit	AndersonRandomWaves/Defs/InfiniteModel.lean	PROVED	Invertibility of H^∞ - z I in Op d for all z.im ≠ 0
+§1, Simple spectrum	ae_eval_mvPolynomial_ne_zero_of_noAtoms	AndersonRandomWaves/Proofs/SimpleSpectrum.lean	PROVED	Nonzero multivariate polynomial vanishes a.s. nowhere under product of atomless laws
+§1, Simple spectrum	eigenspace_dim_one_of_charpoly_separable	AndersonRandomWaves/Proofs/SimpleSpectrum.lean	PROVED	Real symmetric matrix with separable charpoly has 1D eigenspaces
+§1, Simple spectrum	ae_simple_spectrum_torusHamiltonian	AndersonRandomWaves/Proofs/SimpleSpectrum.lean	PROVED	a.s. separable charpoly & 1D eigenspaces for torusHamiltonian under any FractalDisorderLaw
+Lem 1.2 (non-atomicity)	noAtoms_of_hasFrostmanBound	AndersonRandomWaves/Proofs/FrostmanAndDisintegration.lean	PROVED	Frostman bound implies μ {a} = 0
+Lem 1.2 (scaling)	hasFrostmanBound_map_mul	AndersonRandomWaves/Proofs/FrostmanAndDisintegration.lean	PROVED	Scaling preserves Frostman bound with C_F / lam^{α_F}
+Lem 1.2 (Frostman)	frostman_of_fractalDisorderLaw	AndersonRandomWaves/Proofs/FrostmanAndDisintegration.lean	PROVED	Doubling + uniform perfection => HasFrostmanBound
+Lem 1.2 (total variance)	finite_mixture_variance	AndersonRandomWaves/Proofs/FrostmanAndDisintegration.lean	PROVED	Exact law of total variance for finite probability mixtures
+Lem 1.2 (barycenter split)	barycenter_variance_split	AndersonRandomWaves/Proofs/FrostmanAndDisintegration.lean	PROVED	Line-transfer splitting hitting target variance v' or dropping support
+Lem 1.2 (increments)	variance_level_increment_moments	AndersonRandomWaves/Proofs/FrostmanAndDisintegration.lean	PROVED	Conditional mean 0, variance (3/4) σ_k, bound 2 C √σ_k
+Lem 1.2 (nested cells)	exists_nested_cell_tree, cell_condLaw_variance_bounds, refine_cell_mixture_to_target	AndersonRandomWaves/Proofs/UnitVarianceDisintegration.lean	PROVED	Christ-type nested cell partition, variance comparability, and barycentric refinement
+Lem 1.2 (unit disint)	exists_unit_variance_disintegration_full	AndersonRandomWaves/Proofs/UnitVarianceDisintegration.lean	PROVED	Full unit-scale finite-branching variance-level disintegration
+Lem 1.2 (full)	lemma_1_2_variance_levels, lemma_1_2_variance_levels_full	AndersonRandomWaves/Proofs/UnitVarianceDisintegration.lean	PROVED	Full unconditional Lemma 1.2 with law-only constants, Frostman bound, and increment moments
+§1.2 / §2.3 (smoothing)	hasFrostmanBound_map_add, hasFrostmanBound_map_add_right	AndersonRandomWaves/Proofs/UnitVarianceDisintegration.lean	PROVED	Independent additive convolution preserves HasFrostmanBound with identical (C_F, α_F)
+Prop 2.1 (scalar)	prop_2_1_complex_kernel_contraction	AndersonRandomWaves/Proofs/Sections2to5Cores.lean	PROVED	Scalar contraction |f_{1/4}(z)| ≤ (4/7)|z| and (4/7)^2 < 1/3
+Prop 2.1 (matrix)	prop_2_1_matrix_kernel_contraction	AndersonRandomWaves/Proofs/Sections2to5Cores.lean	PROVED	General (nonnormal) matrix contraction ‖f_{1/4}(K)‖ ≤ (4/7)‖K‖ under Re_H K ≤ 3/4 I
+Prop 2.2 (exponents)	prop_2_2_exponent_slacks	AndersonRandomWaves/Proofs/Sections2to5Cores.lean	PROVED	Exponent margins and 4-row budget inequalities
+Lem 2.3 (pivot)	schur_pivot_inverse_and_shift	AndersonRandomWaves/Proofs/WeightedElimination.lean	PROVED	Reduced inverse T' and solution shift y'_l - y_l
+Lem 2.3 (minor bound)	weighted_minor_pivot_le	AndersonRandomWaves/Proofs/WeightedElimination.lean	PROVED	M_n ≤ n * P * M_{n-1} even if pivot row omitted
+Lem 2.3 (superlevel)	fractional_linear_superlevel_cover	AndersonRandomWaves/Proofs/WeightedElimination.lean	PROVED	Two-interval cover of radius 12/u for |f| ≤ 3, |f'| ≥ u/4
+Lem 2.3 (1D p-moment)	frostman_fractional_linear_pmoment	AndersonRandomWaves/Proofs/WeightedElimination.lean	PROVED	Uniform Frostman p-moment bound for fractional-linear derivative
+Lem 2.3 (mesh)	rounding_mesh_cover	AndersonRandomWaves/Proofs/WeightedElimination.lean	PROVED	48k+1 point mesh of step 1/(8k) on [-3, 3]
+Lem 2.3 (row replace & 1D)	row_replace_pivot_inverse, diag_perturb_coord_fractional_linear, weighted_elim_single_var_pmoment	AndersonRandomWaves/Proofs/WeightedEliminationFull.lean	PROVED	Row-replacement pivot inverse, diagonal-perturbation fractional linearity, and single-variable Frostman p-moment bound
+Lem 2.3 (full)	lemma_2_3_weighted_elimination	AndersonRandomWaves/Proofs/WeightedEliminationFull.lean	PROVED	Full unconditional Lemma 2.3 weighted minor-determinant p-moment bound (C k^4)^k under Measure.pi
+Prop 2.4 (logdet 1D)	prop_2_4_logdet_drop_monotone_1d	AndersonRandomWaves/Proofs/SpectralMeasuresAndPoisson.lean	PROVED	1D log-det drop monotonicity
+Prop 3.1 (Schur lift)	rect_schur_lift_identity	AndersonRandomWaves/Proofs/Sections2to5Cores.lean	PROVED	Exact rectangular Schur lift eq. (3.1)
+Prop 3.1 (height red)	resolvent_height_reduction_bounds	AndersonRandomWaves/Proofs/SpectralMeasuresAndPoisson.lean	PROVED	Exact ‖R_η - R_y‖ and |Im R_η| height-reduction bounds
+Prop 3.1 (deloc)	delocalization_from_resolvent_imag	AndersonRandomWaves/Proofs/Sec6And7Extensions.lean	PROVED	Ward identity + Cauchy–Schwarz |ψ x|^2 ≤ y Im R_{xx}(E + i y)
+Thm 1.1(i) (det deloc)	theorem_1_1_delocalization_of_resolvent_bound	AndersonRandomWaves/Paper/Statements.lean	PROVED	Uniform local resolvent bound => DelocalizationEvent
+Thm 1.1(i) (bridges)	theorem_1_1_part_i_of_bridges	AndersonRandomWaves/Paper/Statements.lean	CONDITIONAL	Conditional assembly on genuine IID measures from open stochastic bridges (Prop 3.1)
+Prop 4.1 (trace)	physical_comparison_trace_identity	AndersonRandomWaves/Proofs/Sections2to5Cores.lean	PROVED	Exact trace identity eq. (4.3)
+Prop 4.1 (4th tensor)	fourth_order_tensor_expansion	AndersonRandomWaves/Proofs/Sections2to5Cores.lean	PROVED	Exact eigenbasis-to-site-basis fourth-order tensor contraction
+Lem 5.2 (Hellinger)	hellinger_affinity_gaussian_1d	AndersonRandomWaves/Proofs/Sections2to5Cores.lean	PROVED	1D Gaussian Hellinger affinity lower bound on |u| ≤ 1/2
+Lem 5.2 (free conv)	free_convolution_uhp_unique	AndersonRandomWaves/Proofs/Sections2to5Cores.lean	PROVED	Uniqueness of UHP solution to free-convolution fixed-point eq.
+Sec 6 (moments)	rademacher_second_moment	AndersonRandomWaves/Proofs/SignCLTAndTransfer.lean	PROVED	Exact Rademacher second moment
+Sec 6 (4th diag)	rademacher_fourth_moment_diag	AndersonRandomWaves/Proofs/SignCLTAndTransfer.lean	PROVED	Exact Rademacher diagonal fourth moment
+Sec 6 (4th offdiag)	rademacher_fourth_moment_offdiag	AndersonRandomWaves/Proofs/SignCLTAndTransfer.lean	PROVED	Exact Rademacher off-diagonal fourth moment
+Sec 6 (char fun)	rademacher_charFun_eq_prod_cos	AndersonRandomWaves/Proofs/SignCLTAndTransfer.lean	PROVED	Exact Rademacher characteristic function product of cosines
+Sec 6 (CLT rate)	prod_cos_sub_exp_sq_le	AndersonRandomWaves/Proofs/SignCLTAndTransfer.lean	PROVED	Quantitative cosine-to-Gaussian rate ∑ (t a_k)^4
+Sec 6 (transfer)	torus_translation_invariance_transfer	AndersonRandomWaves/Proofs/SignCLTAndTransfer.lean	PROVED	Translation-invariance transfer from averaged event to pointwise expectation
+Sec 6.1–6.3	section_6_1_flat_vector_split, section_6_2_cov_l2_algebra, schur_eigenvector_component_bound	AndersonRandomWaves/Proofs/Sec6And7Extensions.lean	PROVED	Flat-vector split, covariance L² algebra, spectral-gap projection bound
+Sec 7 (Sherman-Morrison)	sherman_morrison_diag, rank_one_resolvent_stability, resolvent_rank_one_derivs_1_2_3	AndersonRandomWaves/Proofs/LindebergAndRecovery.lean	PROVED	Rank-one resolvent identity, entry stability, and 1st/2nd/3rd derivatives
+Sec 7 (Taylor & Lindeberg)	taylor_third_order_bound, lindeberg_telescope_and_exponent	AndersonRandomWaves/Proofs/LindebergAndRecovery.lean	PROVED	3rd-order Taylor bound, site-by-site telescope and exponent -0.032
+Sec 7 (recovery)	outerSelf_eq_iff_eq_or_neg, trace_outerSelf_eq_sum_sq, outerSelf_symm_psd, outerSelf_fair_sign_factors	AndersonRandomWaves/Proofs/LindebergAndRecovery.lean	PROVED	Exact rank-one outer-product sign recovery, trace, PSD, fair-sign invariance
+Sec 7 (Poisson)	poissonKernel_pos_and_integral, smoothed_resolvent_eq_poisson_sum	AndersonRandomWaves/Proofs/SpectralMeasuresAndPoisson.lean	PROVED	Poisson kernel positivity/normalization and smoothed resolvent identity
+Thm 1.1(i)–(ii) (full)	OPEN	—	OPEN	Stopped exploration (Prop 2.1), primed continuation (Prop 2.2), BKR box bound (Prop 2.4), matrix local law (Prop 3.1), 4th-order covariance (Prop 4.1), Brownian transport & GOE bulk limit (Lem 5.1–5.2)
